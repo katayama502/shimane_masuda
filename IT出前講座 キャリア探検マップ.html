@@ -1,0 +1,2891 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>IT出前講座 キャリア探検マップ — 3D DX Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   CRYSTAL-CLEAR 3D SPATIAL DESIGN SYSTEM — Plaport DX × Studio 3D Glass
+   ===================================================================== */
+:root{
+  color-scheme:dark;
+  --bg:#020a1f;
+  --bg-mid:#061a47;
+  --blue:#1a66ff;
+  --blue-hi:#478dff;
+  --cyan:#38eeff;
+  --yel:#ffd84a;
+  --em:#10d998;
+  --org:#ff7a24;
+  --ink:#ffffff;
+  --ink-soft:#dbeaff;
+  --mute:#9ec0f2;
+  --glass-bg:linear-gradient(155deg,rgba(15,47,118,.82) 0%,rgba(6,22,62,.9) 100%);
+  --glass-border:rgba(120,192,255,.34);
+  --glass-hi:rgba(255,255,255,.22);
+  --shadow-3d:0 24px 60px rgba(0,5,20,.65),0 4px 16px rgba(0,12,42,.45),inset 0 1px 0 rgba(255,255,255,.22);
+  --disp:"Chakra Petch","Zen Kaku Gothic New",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{
+  background:radial-gradient(ellipse 110% 80% at 50% 0%,#0b2868 0%,#041232 48%,#02091c 100%);
+  color:var(--ink);
+  font-family:var(--body);
+  font-weight:500;
+  line-height:1.68;
+  overflow:hidden;
+  -webkit-text-size-adjust:100%;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+h1,h2,h3{font-weight:900;line-height:1.2;text-wrap:balance;color:#fff}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* Crisp Architectural Perspective Grid + High-DPI 3D Canvases */
+.grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(56,238,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(56,238,255,.055) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(ellipse 90% 85% at 50% 42%,#000 32%,transparent 100%);
+}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
+
+/* Glowing Top Progress Rail */
+#bar-wrap{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(120,192,255,.16);z-index:35}
+#bar{
+  height:100%;width:12%;position:relative;
+  background:linear-gradient(90deg,var(--blue),var(--cyan),#fff);
+  transition:width .55s cubic-bezier(.16,.84,.24,1);
+}
+#bar::after{
+  content:"";position:absolute;right:-4px;top:-3.5px;width:10px;height:10px;border-radius:50%;
+  background:#fff;box-shadow:0 0 12px var(--cyan),0 0 26px var(--cyan);
+}
+
+/* Crystal Floating Header HUD */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:30;
+  display:flex;align-items:center;gap:10px;padding:12px 20px;
+  background:linear-gradient(180deg,rgba(2,10,31,.92) 0%,rgba(2,10,31,.52) 70%,rgba(2,10,31,0) 100%);
+  pointer-events:none;
+}
+header>*{pointer-events:auto}
+.brand{
+  display:flex;align-items:center;gap:9px;
+  font-family:var(--disp);font-weight:700;letter-spacing:.14em;font-size:13.5px;
+  padding:6px 14px;border-radius:99px;
+  background:rgba(9,32,86,.86);border:1px solid var(--glass-border);
+  box-shadow:inset 0 1px 0 var(--glass-hi),0 8px 24px rgba(0,6,22,.5);
+  backdrop-filter:blur(12px);
+}
+.brand b{color:var(--cyan)}
+.brand-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 12px var(--cyan);animation:beacon 2s ease-in-out infinite;
+}
+@keyframes beacon{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.45}}
+.chap-pill{
+  font-family:var(--disp);font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--ink-soft);
+  padding:5px 13px;border-radius:99px;background:rgba(9,32,86,.7);
+  border:1px solid rgba(120,192,255,.26);backdrop-filter:blur(10px);
+}
+@media (max-width:680px){.chap-pill{display:none}}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.sfx-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--disp);font-size:11.5px;font-weight:700;letter-spacing:.08em;
+  padding:6px 12px;min-height:36px;border-radius:99px;
+  border:1px solid var(--glass-border);background:rgba(9,32,86,.84);color:var(--mute);
+  backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15);
+  transition:border-color .2s,color .2s,background .2s;
+}
+.sfx-btn:hover{border-color:var(--cyan);color:#fff}
+.sfx-btn[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan);background:rgba(56,238,255,.16)}
+.score{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--disp);font-size:13px;font-weight:700;letter-spacing:.08em;
+  border:1px solid var(--glass-border);padding:5px 14px;min-height:36px;border-radius:99px;
+  background:rgba(9,32,86,.88);backdrop-filter:blur(12px);font-variant-numeric:tabular-nums;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 24px rgba(0,6,22,.45);
+  transition:transform .25s,border-color .25s;
+}
+.score b{color:var(--yel);font-size:17px}
+.score.bump{animation:scoreBump .45s cubic-bezier(.2,.9,.3,1.3);border-color:var(--yel)}
+@keyframes scoreBump{40%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+/* Scroller & Panels */
+#scroller{
+  position:relative;z-index:2;height:100%;display:flex;
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;scrollbar-width:none;
+}
+#scroller::-webkit-scrollbar{display:none}
+.panel{
+  flex:0 0 100%;min-width:0;height:100%;
+  overflow-y:auto;overflow-x:hidden;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:68px 20px 96px;position:relative;
+}
+.panel.space-panel{padding:0;overflow:hidden}
+.wrap{
+  max-width:1240px;margin:0 auto;
+  display:flex;flex-direction:column;gap:18px;
+  min-height:100%;justify-content:center;position:relative;
+}
+
+/* Watermarks & Headings */
+.no{
+  position:absolute;right:14px;top:44px;
+  font-family:var(--disp);font-weight:700;font-size:clamp(92px,18vw,230px);line-height:1;
+  color:transparent;-webkit-text-stroke:1.5px rgba(120,192,255,.18);
+  pointer-events:none;z-index:0;user-select:none;
+  animation:floatSlow 8s ease-in-out infinite;
+}
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.eyebrow{
+  font-family:var(--disp);font-size:12.5px;font-weight:700;letter-spacing:.22em;
+  color:var(--cyan);display:inline-flex;align-items:center;gap:10px;
+}
+.eyebrow::before{
+  content:"";width:38px;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  box-shadow:0 0 10px var(--cyan);
+}
+h2{font-size:clamp(24px,3.8vw,44px);letter-spacing:-.01em}
+h2 em{
+  font-style:normal;
+  background:linear-gradient(95deg,#66f4ff 0%,var(--cyan) 50%,var(--yel) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lead{color:var(--ink-soft);max-width:45em;font-size:clamp(14px,1.5vw,16.5px)}
+
+/* High-Clarity 3D Specular Glass Cards */
+.card{
+  position:relative;
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);border-radius:18px;padding:18px;
+  backdrop-filter:blur(14px);
+  box-shadow:var(--shadow-3d);
+  overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;top:0;left:22px;width:68px;height:2px;
+  background:linear-gradient(90deg,var(--cyan),transparent);
+}
+/* Dynamic pointer specular highlight on interactive 3D cards */
+.card-3d{
+  transform-style:preserve-3d;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s,box-shadow .22s;
+  will-change:transform;
+}
+.card-3d::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;
+  background:radial-gradient(circle 280px at var(--mx,50%) var(--my,50%),rgba(120,235,255,.16),transparent 70%);
+  transition:opacity .25s;
+}
+.card-3d:hover::after{opacity:1}
+.card-3d:hover{border-color:rgba(56,238,255,.55)}
+
+.split{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:stretch}
+.split>*{min-width:0}
+@media (max-width:880px){.split{grid-template-columns:1fr}}
+
+/* Tactile 3D-Beveled Chips & Buttons */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border:1px solid var(--glass-border);border-radius:99px;
+  padding:8px 15px;min-height:40px;font-size:14px;font-weight:700;color:#fff;
+  background:linear-gradient(180deg,rgba(32,102,255,.32),rgba(13,44,114,.55));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 12px rgba(0,8,28,.35);
+  transition:transform .16s,background .2s,color .2s,border-color .2s,box-shadow .2s;
+}
+.chip:hover{transform:translateY(-2px);border-color:var(--cyan);background:linear-gradient(180deg,rgba(45,126,255,.48),rgba(16,58,148,.68))}
+.chip[aria-pressed="true"]{
+  background:linear-gradient(180deg,#ffe578,var(--yel));color:#020a1f;border-color:#fff2b2;
+  box-shadow:0 0 22px rgba(255,216,74,.5),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  background:linear-gradient(180deg,#3a84ff,var(--blue));color:#fff;
+  border:1px solid rgba(160,210,255,.4);border-radius:11px;padding:10px 18px;min-height:42px;
+  font-weight:700;font-size:14px;
+  box-shadow:0 6px 0 #0d3a9e,0 10px 24px rgba(10,55,175,.45),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .14s,box-shadow .14s,filter .18s;
+}
+.btn:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 8px 0 #0d3a9e,0 14px 28px rgba(56,238,255,.3),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #0d3a9e}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.btn.ghost{
+  background:rgba(10,34,88,.72);border:1px solid var(--glass-border);
+  box-shadow:0 4px 0 rgba(2,10,31,.7),inset 0 1px 0 rgba(255,255,255,.16);
+}
+.btn.ghost:hover:not(:disabled){border-color:var(--cyan);background:rgba(26,102,255,.28);box-shadow:0 6px 0 rgba(2,10,31,.7)}
+.btn.yel{
+  background:linear-gradient(180deg,#ffe470,#f5be20);color:#020a1f;border-color:#fff5c4;
+  box-shadow:0 5px 0 #a37806,0 10px 24px rgba(255,216,74,.38),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.btn.em{
+  background:linear-gradient(180deg,#24e5a5,#08a674);color:#021d14;border-color:#a7f3d0;
+  box-shadow:0 5px 0 #06694a,0 10px 24px rgba(16,217,152,.38),inset 0 1px 0 rgba(255,255,255,.65);
+}
+
+.tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px;
+  background:rgba(56,238,255,.16);color:#8af6ff;border:1px solid rgba(56,238,255,.42);
+}
+.src{font-size:12px;color:var(--mute)}
+.msg{min-height:1.65em;font-weight:700;color:var(--yel);font-size:14.5px}
+
+/* Kinetic Entrance */
+.rise{opacity:0;transform:translate3d(30px,14px,0)}
+.panel.on .rise{animation:rise .68s cubic-bezier(.16,.84,.3,1) both;animation-delay:calc(var(--d,0)*80ms)}
+@keyframes rise{from{opacity:0;transform:translate3d(30px,14px,0)}to{opacity:1;transform:none}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.shake{animation:shake .36s}
+
+/* Plaport Diagonal Slashed Studio Frame */
+.slash-frame{
+  position:relative;overflow:hidden;border-radius:18px;
+  clip-path:polygon(4.5% 0%,100% 0%,95.5% 100%,0% 100%);
+  border:1px solid rgba(56,238,255,.48);
+  background:#071c4d;
+  box-shadow:0 24px 56px rgba(0,6,26,.7);
+}
+.slash-frame img{
+  width:100%;height:100%;object-fit:cover;
+  filter:contrast(1.07) saturate(1.14) brightness(1.03);
+  transition:transform .65s cubic-bezier(.2,.8,.2,1);
+}
+.slash-frame:hover img{transform:scale(1.06)}
+.slash-frame::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(122deg,transparent 34%,rgba(56,238,255,.24) 48%,rgba(255,255,255,.22) 50%,transparent 62%);
+  transform:translateX(-125%);animation:sheen 5.2s ease-in-out infinite;
+}
+@keyframes sheen{0%,70%{transform:translateX(-125%)}100%{transform:translateX(135%)}}
+
+/* Bottom Floating Navigation */
+nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  display:flex;align-items:center;gap:10px;padding:10px 20px 14px;
+  background:linear-gradient(rgba(2,10,31,0),rgba(2,10,31,.94) 50%);
+  pointer-events:none;
+}
+nav>*{pointer-events:auto}
+.arrow{
+  width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(180deg,#3a84ff,var(--blue));
+  display:grid;place-items:center;flex:none;
+  box-shadow:0 6px 22px rgba(26,102,255,.55),inset 0 1px 0 rgba(255,255,255,.4);
+  border:1px solid rgba(170,220,255,.35);
+  transition:transform .16s,opacity .2s,box-shadow .2s;
+}
+.arrow:hover:not(:disabled){transform:scale(1.08);box-shadow:0 0 24px rgba(56,238,255,.65)}
+.arrow:disabled{opacity:.28;cursor:default;box-shadow:none}
+.dots{
+  flex:1;display:flex;justify-content:center;gap:4px;min-width:0;
+  padding:6px 12px;border-radius:99px;
+  background:rgba(8,28,76,.82);border:1px solid var(--glass-border);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 28px rgba(0,5,20,.55);
+  backdrop-filter:blur(12px);max-width:880px;margin:0 auto;
+}
+.dot{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:4px 7px;font-size:11px;color:var(--mute);font-weight:700;min-width:0;
+  transition:color .2s;
+}
+.dot:hover{color:#fff}
+.dot i{width:20px;height:5px;border-radius:99px;background:rgba(120,192,255,.32);transition:background .3s,width .3s,box-shadow .3s}
+.dot[aria-current="true"]{color:#fff}
+.dot[aria-current="true"] i{background:var(--cyan);width:40px;box-shadow:0 0 12px var(--cyan)}
+@media (max-width:920px){
+  .dot span{display:none}
+  .dot[aria-current="true"] span{
+    display:block;position:fixed;bottom:68px;left:50%;transform:translateX(-50%);
+    background:rgba(8,28,76,.94);padding:3px 14px;border-radius:99px;border:1px solid var(--cyan);
+    white-space:nowrap;
+  }
+}
+
+/* =====================================================================
+   PANEL 00 — INTERACTIVE 3D HERO STAGE + 3D CRYSTAL CORE + THICK 3D TILES
+   ===================================================================== */
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:24px;align-items:center}
+@media (max-width:940px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(34px,5.6vw,72px);letter-spacing:-.02em;line-height:1.12}
+.hero h1 .hl{
+  display:inline-block;
+  background:linear-gradient(95deg,#7ef7ff 0%,var(--cyan) 48%,var(--yel) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(56,238,255,.42));
+}
+.hero-3d-stage{
+  position:relative;perspective:1100px;padding:12px 0;
+}
+.hero-3d-rig{
+  position:relative;transform-style:preserve-3d;
+  transition:transform .2s ease-out;
+}
+.hero-photo{height:clamp(240px,33vh,340px);transform:translateZ(0)}
+#hero3d{
+  position:absolute;right:-14px;top:-22px;width:185px;height:185px;
+  pointer-events:none;transform:translateZ(48px);z-index:4;
+  filter:drop-shadow(0 12px 24px rgba(0,8,28,.7));
+}
+@media (max-width:600px){#hero3d{width:130px;height:130px;right:-6px;top:-14px}}
+.hud-float{
+  position:absolute;z-index:5;
+  background:rgba(7,26,72,.9);border:1px solid rgba(56,238,255,.55);
+  box-shadow:0 16px 34px rgba(0,6,24,.68),inset 0 1px 0 rgba(255,255,255,.25);
+  backdrop-filter:blur(12px);border-radius:13px;padding:9px 14px;
+  font-family:var(--disp);font-size:11.5px;letter-spacing:.1em;
+}
+.hud-float.top-l{top:-10px;left:-4px;transform:translateZ(40px)}
+.hud-float.bot-r{bottom:-12px;right:4px;transform:translateZ(56px);border-color:rgba(255,216,74,.65)}
+.hud-float b{display:block;font-size:14px;color:var(--cyan)}
+.hud-float.bot-r b{color:var(--yel)}
+
+.tickers{display:flex;flex-direction:column;gap:4px}
+.ticker{
+  overflow:hidden;border-block:1px solid rgba(120,192,255,.22);padding:5px 0;
+  font-family:var(--disp);font-size:12.5px;font-weight:700;letter-spacing:.22em;
+  color:var(--mute);white-space:nowrap;
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.ticker div{display:inline-block;animation:tick 28s linear infinite}
+.ticker.rev div{animation:tickRev 34s linear infinite;color:rgba(56,238,255,.78)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes tickRev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+/* Glossy 3D Flip Tiles */
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}
+@media (max-width:980px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{perspective:900px;height:122px;text-align:left}
+.tile .in{
+  position:relative;display:block;width:100%;height:100%;
+  transition:transform .64s cubic-bezier(.22,1.15,.36,1);transform-style:preserve-3d;
+}
+.tile:hover .in{transform:translateY(-5px) rotateX(6deg)}
+.tile[aria-pressed="true"] .in{transform:rotateY(180deg)}
+.tile .f,.tile .b{
+  position:absolute;inset:0;border-radius:15px;padding:12px 13px;
+  backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;
+}
+.tile .f{
+  background:linear-gradient(150deg,rgba(28,98,245,.42),rgba(8,29,82,.92));
+  border:1px solid rgba(120,196,255,.45);
+  box-shadow:0 7px 0 #071947,0 14px 26px rgba(0,6,24,.55),inset 0 1px 0 rgba(255,255,255,.28);
+  font-weight:900;font-size:14.5px;color:#fff;
+}
+.tile .f-top{display:flex;align-items:center;justify-content:space-between}
+.tile .f small{font-family:var(--disp);color:var(--cyan);letter-spacing:.14em;font-size:11px}
+.tile .f svg{width:23px;height:23px;color:var(--cyan);filter:drop-shadow(0 0 8px rgba(56,238,255,.55))}
+.tile .b{
+  background:linear-gradient(145deg,#ffe780,var(--yel));color:#020a1f;
+  transform:rotateY(180deg);font-size:12.5px;font-weight:700;line-height:1.42;
+  border:1px solid #fff5c4;
+  box-shadow:0 7px 0 #a37806,0 0 28px rgba(255,216,74,.45),inset 0 1px 0 rgba(255,255,255,.8);
+}
+.tile .b small{font-size:10.5px;opacity:.72;letter-spacing:.08em}
+
+/* =====================================================================
+   PANEL 01 — TRUE REAL-TIME 3D PLANETARY IT UNIVERSE (RETINA CANVAS)
+   ===================================================================== */
+.space-stage{
+  position:relative;width:100%;height:100%;overflow:hidden;
+  background:radial-gradient(ellipse 85% 75% at 50% 48%,#0a235e 0%,#030d26 56%,#010511 100%);
+}
+.space-nebula{
+  position:absolute;inset:-12%;width:124%;height:124%;
+  object-fit:cover;opacity:.46;mix-blend-mode:screen;
+  pointer-events:none;will-change:transform;
+  filter:saturate(1.25) contrast(1.1);
+}
+#space3d{
+  position:absolute;inset:0;width:100%;height:100%;z-index:2;
+  display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
+}
+#space3d:active{cursor:grabbing}
+
+.space-hud-top{
+  position:absolute;top:64px;left:18px;right:18px;z-index:10;
+  display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;
+  pointer-events:none;
+}
+.space-hud-top>*{pointer-events:auto}
+.space-title-box{
+  background:rgba(5,19,54,.84);border:1px solid var(--glass-border);border-radius:16px;
+  padding:11px 16px;backdrop-filter:blur(14px);max-width:460px;
+  box-shadow:0 14px 36px rgba(0,5,20,.6),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.space-title-box h2{font-size:clamp(18px,2.2vw,26px);margin-top:2px}
+.space-filters{
+  display:flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:99px;
+  background:rgba(5,19,54,.84);border:1px solid var(--glass-border);
+  backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+}
+.space-filters .chip{padding:6px 13px;min-height:36px;font-size:12.5px}
+
+.space-hud-bot{
+  position:absolute;left:18px;bottom:84px;z-index:10;
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  background:rgba(5,19,54,.86);border:1px solid var(--glass-border);border-radius:15px;
+  padding:7px 10px;backdrop-filter:blur(14px);
+  box-shadow:0 12px 32px rgba(0,5,20,.6),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.zoom{
+  min-width:38px;height:38px;border-radius:10px;border:1px solid var(--glass-border);
+  font-weight:700;font-size:15px;background:rgba(26,102,255,.24);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 11px;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.zoom:hover{background:rgba(56,238,255,.26);border-color:var(--cyan)}
+.zoom[aria-pressed="true"]{background:var(--cyan);color:#020a1f;border-color:#b8fbff}
+.zoom-pct{font-family:var(--disp);font-size:12.5px;font-weight:700;color:var(--cyan);min-width:44px;text-align:center}
+.space-hint{font-size:12px;color:var(--ink-soft);padding:0 6px}
+@media (max-width:780px){.space-hint{display:none}}
+
+/* Floating 3D Glass Detail Card */
+.space-detail-wrap{
+  position:absolute;right:18px;top:144px;bottom:84px;z-index:12;
+  width:min(365px,calc(100vw - 36px));pointer-events:none;
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;
+}
+#detail{
+  width:100%;max-height:100%;overflow-y:auto;pointer-events:auto;
+  background:linear-gradient(155deg,rgba(10,34,92,.92),rgba(4,16,46,.94));
+  border:1px solid rgba(56,238,255,.52);border-radius:20px;
+  padding:18px;backdrop-filter:blur(16px);
+  box-shadow:0 22px 58px rgba(0,4,18,.78),inset 0 1px 0 rgba(255,255,255,.26);
+  transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .3s;
+}
+#detail.closed{transform:translateX(114%);opacity:0;pointer-events:none}
+#detail.flash{animation:detailPop .42s ease-out}
+@keyframes detailPop{0%{border-color:var(--yel);box-shadow:0 0 38px rgba(255,216,74,.6)}100%{border-color:rgba(56,238,255,.52);box-shadow:0 22px 58px rgba(0,4,18,.78)}}
+.detail-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.close-detail{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--glass-border);
+  background:rgba(26,102,255,.24);display:grid;place-items:center;font-size:17px;color:#fff;
+}
+.close-detail:hover{border-color:var(--cyan);background:rgba(56,238,255,.25)}
+#reopenDetail{
+  position:absolute;right:18px;bottom:84px;z-index:11;
+  display:none;align-items:center;gap:6px;
+  background:rgba(8,28,76,.92);border:1px solid var(--cyan);border-radius:99px;
+  padding:9px 16px;font-size:13px;font-weight:700;color:var(--cyan);
+  backdrop-filter:blur(12px);box-shadow:0 10px 28px rgba(0,6,24,.65);
+}
+#reopenDetail.show{display:inline-flex}
+#detail h3{font-size:22px;margin-top:4px;color:#fff}
+#detail dl{display:grid;gap:8px;margin-top:11px;font-size:14px}
+#detail dt{font-size:11.5px;color:var(--cyan);font-weight:700;letter-spacing:.1em}
+#detail dd{color:var(--ink-soft)}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.links button{
+  font-size:12.5px;padding:6px 12px;min-height:34px;border-radius:99px;
+  border:1px solid var(--glass-border);background:rgba(26,102,255,.24);color:#fff;font-weight:700;
+  transition:background .2s,border-color .2s,transform .15s;
+}
+.links button:hover{background:var(--blue);border-color:var(--cyan);transform:translateY(-1px)}
+@media (max-width:720px){
+  .space-hud-top{top:58px;left:10px;right:10px}
+  .space-title-box{padding:8px 12px}
+  .space-title-box p{display:none}
+  .space-detail-wrap{left:10px;right:10px;width:auto;top:auto;bottom:136px;max-height:42vh}
+  #detail.closed{transform:translateY(120%)}
+  .space-hud-bot{left:10px;bottom:76px;padding:5px 8px}
+  #reopenDetail{right:10px;bottom:76px}
+}
+
+/* =====================================================================
+   PANEL 02 — 3D BEVELED PIPELINE GAME
+   ===================================================================== */
+.pipe-viz{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:4px}
+@media (max-width:680px){.pipe-viz{gap:5px}}
+.pipe-step{
+  text-align:center;padding:10px 6px;border-radius:12px;
+  border:1px solid var(--glass-border);
+  background:linear-gradient(180deg,rgba(16,48,120,.8),rgba(7,23,64,.9));
+  box-shadow:0 5px 0 #041030,inset 0 1px 0 rgba(255,255,255,.18);
+  font-size:12.5px;font-weight:700;color:var(--mute);
+  transition:all .3s;
+}
+.pipe-step b{display:block;font-family:var(--disp);font-size:11px;color:var(--cyan)}
+.pipe-step.lit{
+  background:linear-gradient(180deg,rgba(255,222,89,.28),rgba(255,190,30,.12));
+  border-color:var(--yel);color:var(--yel);
+  box-shadow:0 5px 0 #664900,0 0 22px rgba(255,216,74,.32),inset 0 1px 0 rgba(255,255,255,.45);
+  transform:translateY(-2px);
+}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.order{grid-template-columns:1fr}}
+.pool,.slots{display:flex;flex-direction:column;gap:9px;min-height:70px}
+.blk{
+  display:flex;gap:10px;align-items:center;text-align:left;
+  padding:12px 15px;border-radius:13px;border:1px solid var(--glass-border);
+  background:linear-gradient(180deg,rgba(32,102,255,.32),rgba(12,42,112,.72));
+  box-shadow:0 5px 0 #061844,inset 0 1px 0 rgba(255,255,255,.22);
+  font-weight:700;font-size:15px;color:#fff;
+  transition:transform .16s,background .2s,border-color .2s;
+}
+.pool .blk:hover{transform:translateX(6px) translateY(-2px);border-color:var(--cyan)}
+.slots .blk{
+  background:linear-gradient(180deg,#ffe67a,var(--yel));color:#020a1f;border-color:#fff5c4;
+  box-shadow:0 5px 0 #9e7304,inset 0 1px 0 rgba(255,255,255,.75);
+  animation:pop .38s cubic-bezier(.2,1.2,.3,1);
+}
+.blk b{font-family:var(--disp);min-width:1.4em;font-size:17px}
+.blk small{display:block;font-weight:500;font-size:12px;opacity:.84}
+@keyframes pop{from{transform:scale(.82);opacity:.4}}
+.slots:empty::before{
+  content:"ここに順番に並びます";color:var(--mute);font-size:13px;
+  border:1.5px dashed var(--glass-border);border-radius:12px;padding:16px;text-align:center;
+}
+
+/* =====================================================================
+   PANEL 03 — 3D HOLOGRAPHIC SMART-CITY TABLE + SCENE PHOTOS
+   ===================================================================== */
+.town-3d-stage{
+  perspective:960px;padding:10px 6px 18px;display:flex;flex-direction:column;align-items:center;
+}
+.town-3d-deck{
+  width:100%;border-radius:18px;position:relative;
+  background:radial-gradient(ellipse at 50% 45%,rgba(26,102,255,.26),rgba(4,16,46,.92) 72%);
+  border:1.5px solid rgba(56,238,255,.45);
+  box-shadow:0 14px 0 #051844,0 28px 54px rgba(0,4,20,.72),inset 0 1px 0 rgba(255,255,255,.25);
+  transform:rotateX(22deg);transform-style:preserve-3d;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.town-3d-deck:hover{transform:rotateX(14deg)}
+#town{width:100%;height:auto;display:block}
+.radar-sweep{transform-origin:400px 215px;animation:radarRot 8.5s linear infinite;pointer-events:none}
+@keyframes radarRot{to{transform:rotate(360deg)}}
+.road{stroke:rgba(56,238,255,.45);stroke-width:2.4;stroke-dasharray:5 8;animation:flow 2.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-26}}
+.spot{cursor:pointer}
+.spot .pillar{fill:rgba(56,238,255,.16);stroke:rgba(56,238,255,.4);stroke-width:1.2}
+.spot polygon.top{
+  fill:#113a8c;stroke:var(--cyan);stroke-width:2.5;
+  transition:fill .25s,stroke .25s,transform .25s;transform-box:fill-box;transform-origin:center;
+}
+.spot:hover polygon.top{fill:var(--blue)}
+.spot.sel polygon.top{fill:var(--yel);stroke:#fff}
+.spot.done polygon.top{stroke:var(--yel)}
+.spot .k{font-size:30px;font-weight:900;fill:#fff;text-anchor:middle;pointer-events:none}
+.spot.sel .k{fill:#020a1f}
+.spot .l{font-size:15.5px;font-weight:700;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#020a1f;stroke-width:4px}
+.core circle{fill:url(#townCoreG);stroke:#fff;stroke-width:2.8;animation:pulseStar 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulseStar{50%{transform:scale(1.07)}}
+.core text{fill:#fff;font-weight:900;font-size:17px;text-anchor:middle}
+
+.scene-banner{
+  position:relative;height:152px;border-radius:14px;overflow:hidden;margin-bottom:12px;
+  border:1px solid rgba(56,238,255,.42);
+  box-shadow:0 12px 28px rgba(0,5,22,.5);
+}
+.scene-banner img{width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(1.14);transition:transform .55s}
+.scene-banner:hover img{transform:scale(1.05)}
+.scene-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,10,31,.05) 0%,rgba(2,10,31,.82) 100%)}
+.scene-badge{position:absolute;left:12px;bottom:10px;z-index:2;display:flex;align-items:center;gap:8px}
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{
+  text-align:left;padding:12px 15px;border-radius:12px;border:1px solid var(--glass-border);
+  background:linear-gradient(180deg,rgba(26,102,255,.28),rgba(10,34,92,.72));
+  box-shadow:0 4px 0 #05163e,inset 0 1px 0 rgba(255,255,255,.18);
+  font-weight:700;font-size:14.5px;color:#fff;
+  transition:background .2s,border-color .2s,transform .14s;
+}
+.opt:not(:disabled):hover{background:linear-gradient(180deg,rgba(45,126,255,.48),rgba(15,52,138,.82));border-color:var(--cyan);transform:translateX(3px)}
+.opt.ok{background:linear-gradient(180deg,#ffe67a,var(--yel));color:#020a1f;border-color:#fff5c4;box-shadow:0 4px 0 #9e7304}
+.opt.ng{opacity:.42;text-decoration:line-through}
+
+/* =====================================================================
+   PANEL 04 — 3D DIORAMA SMART FARM + 3D AGRI-BOT + BEVELED SCRATCH BLOCKS
+   ===================================================================== */
+.prog-layout{display:grid;grid-template-columns:1.04fr .96fr;gap:18px;align-items:start}
+@media (max-width:960px){.prog-layout{grid-template-columns:1fr}}
+
+.stage-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.stage-tab{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;min-height:38px;border-radius:99px;
+  border:1px solid var(--glass-border);background:rgba(26,102,255,.2);
+  font-size:13px;font-weight:700;color:#fff;transition:all .2s;
+}
+.stage-tab:hover{border-color:var(--cyan)}
+.stage-tab[aria-selected="true"]{background:var(--cyan);color:#020a1f;border-color:#c4fcff;box-shadow:0 0 18px rgba(56,238,255,.45)}
+.stage-tab .chk{width:17px;height:17px;border-radius:50%;background:rgba(16,217,152,.25);color:#34d399;display:none;place-items:center;font-size:11px;font-weight:900}
+.stage-tab.cleared .chk{display:inline-grid}
+.stage-tab[aria-selected="true"].cleared .chk{background:#020a1f;color:var(--yel)}
+
+.scratch-grid{display:grid;grid-template-columns:208px 1fr;gap:12px;align-items:stretch}
+@media (max-width:620px){.scratch-grid{grid-template-columns:1fr}}
+.palette-box{
+  background:rgba(3,12,34,.82);border:1px solid var(--glass-border);border-radius:14px;padding:10px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.pal-cat{font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--mute);margin-top:2px}
+
+/* 3D Glossy Scratch Puzzle Blocks */
+.sblock{
+  position:relative;display:flex;align-items:center;gap:7px;
+  padding:9px 12px;min-height:40px;border-radius:9px;
+  font-size:13px;font-weight:700;color:#fff;text-align:left;
+  box-shadow:0 4px 0 rgba(0,0,0,.42),inset 0 1.5px 0 rgba(255,255,255,.38);
+  transition:transform .14s,filter .18s,box-shadow .18s;
+  user-select:none;
+}
+.sblock::after{
+  content:"";position:absolute;left:18px;bottom:-5px;width:18px;height:5px;
+  border-radius:0 0 4px 4px;background:inherit;z-index:2;
+}
+.sblock.no-tab::after{display:none}
+.sblock.c-motion{background:linear-gradient(180deg,#3b82f6,#1d4ed8);border:1px solid #93c5fd}
+.sblock.c-action{background:linear-gradient(180deg,#10b981,#047857);border:1px solid #6ee7b7}
+.sblock.c-ctrl{background:linear-gradient(180deg,#fb923c,#ea580c);border:1px solid #fed7aa}
+.sblock.c-event{
+  background:linear-gradient(180deg,#fde047,#ca8a04);color:#020a1f;
+  border:1px solid #fef08a;border-radius:20px 20px 9px 9px;
+  padding-top:11px;font-weight:900;
+}
+.palette-box .sblock:hover{transform:translateX(4px) translateY(-1px);filter:brightness(1.12)}
+.palette-box .sblock:active{transform:scale(.97)}
+
+.script-area{
+  background:
+    radial-gradient(rgba(120,192,255,.22) 1.2px,transparent 1.2px),
+    rgba(3,12,34,.84);
+  background-size:16px 16px;
+  border:1px solid var(--glass-border);border-radius:14px;padding:12px;
+  min-height:295px;max-height:375px;overflow-y:auto;
+  display:flex;flex-direction:column;gap:0;
+}
+.script-stack{display:flex;flex-direction:column;gap:5px;margin-top:5px;min-height:46px}
+.placed-block{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
+.placed-block.running{
+  box-shadow:0 0 0 3px var(--yel),0 0 24px rgba(255,216,74,.75)!important;
+  filter:brightness(1.2);z-index:5;
+}
+.blk-label{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.blk-ctrls{display:inline-flex;align-items:center;gap:3px;flex:none}
+.blk-mini{
+  width:24px;height:24px;border-radius:6px;background:rgba(0,0,0,.32);
+  color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;
+}
+.blk-mini:hover{background:rgba(0,0,0,.6)}
+.rep-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.34);border-radius:99px;padding:1px 6px;margin:0 2px}
+.rep-btn{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.25);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;line-height:1}
+.rep-btn:hover{background:rgba(255,255,255,.45)}
+.rep-val{min-width:14px;text-align:center;font-family:var(--disp);font-weight:700}
+
+.c-loop-wrap{display:flex;flex-direction:column;border-left:10px solid #ea580c;border-radius:10px;background:rgba(234,88,12,.1);margin:2px 0}
+.c-loop-head{border-radius:8px 8px 8px 0!important}
+.c-loop-body{
+  padding:8px 8px 8px 10px;min-height:46px;display:flex;flex-direction:column;gap:5px;
+  border:1.5px dashed rgba(251,146,60,.45);border-left:0;border-radius:0 8px 8px 0;cursor:pointer;
+}
+.c-loop-body.active-target{border-color:var(--cyan);background:rgba(56,238,255,.14);box-shadow:inset 0 0 16px rgba(56,238,255,.22)}
+.c-loop-foot{height:14px;background:linear-gradient(180deg,#f97316,#c2410c);border-radius:0 8px 8px 8px;border:1px solid #fdba74;border-top:0;position:relative}
+.c-loop-foot::after{content:"";position:absolute;left:10px;bottom:-5px;width:18px;height:5px;border-radius:0 0 4px 4px;background:#c2410c}
+.drop-hint{font-size:11.5px;color:var(--mute);padding:6px 10px;border-radius:8px;border:1.5px dashed rgba(120,192,255,.35);text-align:center;cursor:pointer;margin-top:5px}
+.drop-hint.active-target{border-color:var(--cyan);color:var(--cyan);background:rgba(56,238,255,.12);font-weight:700}
+
+.prog-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.speed-btn{margin-left:auto;font-family:var(--disp);font-size:12px;font-weight:700;padding:7px 12px;border-radius:9px;border:1px solid var(--glass-border);background:rgba(9,32,86,.82);color:#fff}
+.speed-btn:hover{border-color:var(--cyan)}
+
+/* TRUE 3D EXTRUDED DIORAMA FARM ARENA */
+.farm-card{padding:14px;display:flex;flex-direction:column;gap:10px;overflow:visible}
+.farm-hud{
+  position:relative;border-radius:13px;overflow:hidden;padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  border:1px solid var(--glass-border);background:rgba(4,16,46,.92);
+}
+.farm-hud-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;pointer-events:none}
+.farm-hud>*:not(.farm-hud-bg){position:relative;z-index:1}
+.farm-stat{font-family:var(--disp);font-size:13px;font-weight:700;letter-spacing:.08em}
+.farm-stat b{color:var(--yel);font-size:18px}
+.farm-rule{font-size:12.5px;color:#8ef6ff;font-weight:700}
+.cam-toggle{
+  font-family:var(--disp);font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:8px;
+  border:1px solid rgba(56,238,255,.45);background:rgba(56,238,255,.16);color:#fff;
+}
+.cam-toggle:hover{background:rgba(56,238,255,.32)}
+
+.arena-perspective{
+  perspective:920px;padding:10px 6px 26px;position:relative;
+}
+.arena-wrap{
+  position:relative;width:100%;max-width:420px;aspect-ratio:1/1;margin:0 auto;
+  border-radius:18px;padding:10px;
+  background:linear-gradient(155deg,#0c3648 0%,#061b36 100%);
+  border:2px solid rgba(56,238,255,.55);
+  box-shadow:
+    0 16px 0 #041328,
+    0 20px 0 rgba(56,238,255,.28),
+    0 34px 58px rgba(0,4,18,.82),
+    inset 0 2px 0 rgba(255,255,255,.25);
+  transform:rotateX(30deg);
+  transform-style:preserve-3d;
+  transition:transform .52s cubic-bezier(.16,.84,.24,1);
+}
+.arena-wrap.top-view{transform:rotateX(0deg)}
+.arena-grid{
+  position:relative;width:100%;height:100%;
+  display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);
+  gap:6px;transform-style:preserve-3d;
+}
+.cell{
+  position:relative;border-radius:10px;
+  background:linear-gradient(160deg,#18615d 0%,#0d3c44 100%);
+  border:1px solid rgba(110,242,235,.32);
+  box-shadow:0 6px 0 #072229,inset 0 1px 0 rgba(255,255,255,.24);
+  display:grid;place-items:center;
+  transform-style:preserve-3d;
+}
+.cell::before{
+  content:"";position:absolute;inset:5px;border-radius:6px;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 8px);
+  pointer-events:none;
+}
+.cell.start-cell{
+  background:linear-gradient(160deg,#1e58d8 0%,#0e2d78 100%);
+  border-color:rgba(120,220,255,.65);
+  box-shadow:0 6px 0 #07194a,inset 0 1px 0 rgba(255,255,255,.35);
+}
+.cell.rock-cell{
+  background:linear-gradient(160deg,#334155 0%,#1e293b 100%);
+  border-color:rgba(148,163,184,.45);
+  box-shadow:0 6px 0 #0f172a,inset 0 1px 0 rgba(255,255,255,.2);
+}
+.cell.harvested-flash{animation:cellFlash .55s ease-out}
+@keyframes cellFlash{0%{box-shadow:0 6px 0 #072229,inset 0 0 28px var(--yel),0 0 22px var(--yel)}100%{box-shadow:0 6px 0 #072229}}
+
+/* 3D Upright Standing Crops & Rocks with Ground Contact Shadow */
+.prop-3d{
+  width:78%;height:78%;position:relative;z-index:3;
+  transform:translateZ(12px) rotateX(-28deg);transform-origin:50% 85%;
+  transition:transform .45s,opacity .35s;
+  filter:drop-shadow(0 8px 6px rgba(0,0,0,.55));
+}
+.arena-wrap.top-view .prop-3d{transform:translateZ(4px) rotateX(0deg)}
+.crop-svg{width:100%;height:100%;animation:cropSway 2.8s ease-in-out infinite}
+.prop-3d.taken{transform:translateZ(42px) scale(0) rotateX(-28deg);opacity:0}
+@keyframes cropSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+
+/* 3D Layered AGRI-BOT with Cast Ground Shadow */
+#botLayer{position:absolute;inset:10px;pointer-events:none;z-index:8;transform-style:preserve-3d}
+#agriBot{
+  position:absolute;width:20%;height:20%;
+  display:grid;place-items:center;transform-style:preserve-3d;
+  transition:left .32s cubic-bezier(.25,.9,.3,1),top .32s cubic-bezier(.25,.9,.3,1);
+}
+.bot-shadow{
+  position:absolute;width:72%;height:58%;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,0,0,.62),transparent 72%);
+  transform:translateZ(2px) translateY(10%);
+}
+#agriBotInner{
+  width:90%;height:90%;transform-style:preserve-3d;
+  transition:transform .28s cubic-bezier(.25,1.15,.35,1);
+  filter:drop-shadow(0 12px 12px rgba(0,8,24,.65));
+}
+#agriBot.bump #agriBotInner{animation:botBump .35s}
+@keyframes botBump{25%{scale:.86}60%{scale:1.1}}
+#agriBot.harvesting #agriBotInner{animation:botHarvest .42s ease-out}
+@keyframes botHarvest{40%{scale:1.22;filter:drop-shadow(0 0 22px var(--yel))}}
+#agriBot.win #agriBotInner{animation:botWin .8s ease-in-out infinite}
+@keyframes botWin{0%,100%{margin-top:0}50%{margin-top:-10px}}
+
+.float-pop{
+  position:absolute;z-index:12;pointer-events:none;
+  font-family:var(--disp);font-weight:900;font-size:16px;color:var(--yel);
+  text-shadow:0 2px 10px rgba(0,0,0,.95);
+  transform:translateZ(36px);
+  animation:popFloat .9s ease-out forwards;
+}
+@keyframes popFloat{0%{opacity:1;transform:translate(-50%,0) translateZ(36px) scale(.85)}100%{opacity:0;transform:translate(-50%,-42px) translateZ(60px) scale(1.25)}}
+
+.clear-banner{
+  position:absolute;inset:0;z-index:16;border-radius:16px;
+  background:rgba(2,10,31,.88);backdrop-filter:blur(8px);
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  text-align:center;padding:20px;border:2px solid var(--yel);
+  box-shadow:0 0 40px rgba(255,216,74,.35);
+  animation:pop .4s cubic-bezier(.2,1.2,.3,1);
+}
+.clear-banner.show{display:flex}
+.clear-banner h3{font-size:25px;color:var(--yel)}
+.clear-banner p{font-size:14px;color:#fff}
+
+/* =====================================================================
+   PANEL 05, 06, 07, 08 — CLARITY & 3D POLISH
+   ===================================================================== */
+.ai{display:grid;gap:9px}
+.say{
+  text-align:left;padding:12px 15px;border-radius:12px;
+  border:1px solid var(--glass-border);
+  background:linear-gradient(180deg,rgba(26,102,255,.22),rgba(8,28,76,.74));
+  box-shadow:0 4px 0 #041335,inset 0 1px 0 rgba(255,255,255,.16);
+  font-size:14.5px;color:#fff;transition:all .18s;
+}
+.say:not(:disabled):hover{border-color:var(--cyan);transform:translateX(3px)}
+.say.bad{border-color:var(--yel);background:rgba(255,216,74,.18)}
+.say.good{opacity:.74;border-color:rgba(56,238,255,.45)}
+.say small{display:block;font-weight:700;color:var(--yel);margin-top:3px}
+.say.good small{color:var(--cyan)}
+.ai-stat-row{display:grid;grid-template-columns:1fr 172px;gap:14px;align-items:center}
+@media (max-width:560px){.ai-stat-row{grid-template-columns:1fr}}
+.ai-thumb{height:126px;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%)}
+.big{
+  font-family:var(--disp);font-weight:700;font-size:clamp(44px,5.6vw,68px);line-height:1;
+  color:var(--yel);text-shadow:0 0 32px rgba(255,216,74,.38);
+}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+@media (max-width:820px){.jobs{grid-template-columns:1fr}}
+.job{
+  border:1px solid var(--glass-border);border-radius:16px;padding:15px;
+  background:linear-gradient(150deg,rgba(28,104,255,.36),rgba(7,26,72,.86));
+  box-shadow:0 8px 0 #05163e,0 16px 32px rgba(0,6,22,.5),inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .2s,border-color .2s;
+}
+.job:hover{transform:translateY(-5px);border-color:var(--cyan)}
+.job small{color:var(--cyan);font-weight:700;letter-spacing:.06em}
+.job h3{font-size:16.5px;margin:5px 0;color:#fff}
+.job p{font-size:13.5px;color:var(--ink-soft)}
+.pow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12.5px}
+.pow div{border-left:3px solid var(--cyan);padding-left:10px;color:var(--ink-soft)}
+.pow b{display:block;font-size:14.5px;margin-bottom:2px;color:#fff}
+
+/* Panel 06 Live 3D Queue Simulator */
+.run{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--glass-border)}
+.run input{width:100%;accent-color:var(--yel);height:28px;cursor:pointer}
+.queue-viz{
+  display:flex;flex-wrap:wrap;gap:6px;min-height:36px;align-items:flex-end;
+  padding:10px 12px;border-radius:12px;background:rgba(3,12,34,.82);border:1px solid rgba(120,192,255,.28);
+}
+.q-person{
+  width:15px;height:20px;border-radius:7px 7px 4px 4px;
+  background:linear-gradient(180deg,#7ef7ff,var(--blue));
+  box-shadow:0 3px 6px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.65);
+  animation:pop .25s ease-out;
+}
+.q-person.over{background:linear-gradient(180deg,#fff1a8,#f59e0b)}
+.out{
+  font-family:var(--disp);font-size:21px;font-weight:700;color:var(--cyan);
+  background:#020a1f;border-radius:12px;padding:12px 16px;border:1px solid var(--glass-border);
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.6);transition:all .25s;
+}
+.out.ticket-mode{color:var(--yel);border-color:var(--yel);box-shadow:0 0 24px rgba(255,216,74,.28),inset 0 2px 10px rgba(0,0,0,.6)}
+.map{display:grid;gap:9px}
+.map div{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;
+  font-size:13.5px;font-weight:700;padding:9px 12px;border-radius:11px;
+  background:rgba(3,14,42,.72);border:1px solid rgba(120,192,255,.22);color:#fff;
+}
+.map i{height:2px;width:36px;background:linear-gradient(90deg,var(--blue),var(--cyan));position:relative}
+.map i::after{content:"";position:absolute;right:-1px;top:-3px;border:4px solid transparent;border-left-color:var(--cyan)}
+.map span:last-child{color:var(--cyan)}
+
+/* Panel 07 Career Circuit */
+#route{width:100%;height:auto;display:block}
+.rl{stroke:rgba(120,192,255,.35);stroke-width:2.5;fill:none;stroke-dasharray:6 9;animation:flow 2.1s linear infinite}
+.rl.hot{stroke:var(--yel);stroke-width:4}
+.rn{cursor:pointer}
+.rn rect{fill:#0e3380;stroke:var(--cyan);stroke-width:2.2;transition:fill .22s,stroke .22s}
+.rn:hover rect{fill:var(--blue)}
+.rn.sel rect{fill:var(--yel);stroke:#fff}
+.rn text{fill:#fff;font-weight:900;font-size:19px;text-anchor:middle;pointer-events:none}
+.rn.sel text{fill:#020a1f}
+.rn .s{font-size:13px;font-weight:700}
+.end rect{fill:var(--blue);stroke:#fff}
+
+/* Panel 08 — Interactive 3D Holographic Tiltable Explorer Pass */
+.ticket-stage{perspective:1200px}
+.ticket{
+  position:relative;transform-style:preserve-3d;
+  display:grid;grid-template-columns:1fr 226px;
+  background:linear-gradient(135deg,#1855db 0%,#0b286b 55%,#041236 100%);
+  border:2px solid var(--cyan);border-radius:22px;overflow:hidden;
+  box-shadow:0 28px 68px rgba(0,6,26,.78),0 0 42px rgba(56,238,255,.24),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .2s ease-out;
+}
+@media (max-width:780px){.ticket{grid-template-columns:1fr}}
+.ticket::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:radial-gradient(circle 340px at var(--mx,35%) var(--my,30%),rgba(120,245,255,.26),rgba(255,216,74,.14) 38%,transparent 72%);
+  mix-blend-mode:screen;
+}
+.ticket-main{padding:24px;position:relative;z-index:2}
+.ticket-stub{
+  position:relative;z-index:2;padding:22px 18px;
+  border-left:2px dashed rgba(56,238,255,.5);
+  background:rgba(2,10,31,.48);
+  display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:12px;text-align:center;
+}
+@media (max-width:780px){.ticket-stub{border-left:0;border-top:2px dashed rgba(56,238,255,.5);flex-direction:row;flex-wrap:wrap}}
+.ticket-stub::before,.ticket-stub::after{
+  content:"";position:absolute;left:-12px;width:22px;height:22px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--cyan);
+}
+.ticket-stub::before{top:-12px}
+.ticket-stub::after{bottom:-12px}
+@media (max-width:780px){.ticket-stub::before,.ticket-stub::after{display:none}}
+.ticket h3{font-size:clamp(26px,4.2vw,44px);color:var(--yel);margin-top:6px;text-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin-top:14px;font-size:15px}
+.ticket dt{color:var(--cyan);font-weight:700;font-size:13px}
+.ticket dd{color:#fff}
+.badges-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.stamp{font-size:12px;font-weight:700;padding:5px 11px;border-radius:9px;border:1px solid rgba(120,192,255,.38);color:var(--mute);background:rgba(2,10,31,.58)}
+.stamp.earned{border-color:var(--yel);color:var(--yel);background:rgba(255,216,74,.18);box-shadow:0 0 14px rgba(255,216,74,.25)}
+.stub-score{font-family:var(--disp);font-size:44px;font-weight:700;color:var(--yel);line-height:1}
+.stub-score small{font-size:16px;color:var(--mute)}
+.barcode{width:100%;max-width:162px;height:36px;opacity:.82}
+
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:820px){.next{grid-template-columns:1fr}}
+.next div{
+  border-top:3px solid var(--cyan);padding:13px 15px;font-size:14px;color:var(--ink-soft);
+  background:rgba(9,32,86,.72);border-radius:0 0 14px 14px;
+  box-shadow:0 10px 24px rgba(0,5,20,.45);
+}
+.next b{font-family:var(--disp);color:var(--cyan);display:block;margin-bottom:3px}
+</style>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="bar-wrap"><div id="bar"></div></div>
+
+<header>
+  <div class="brand">
+    <span class="brand-dot" aria-hidden="true"></span>
+    <span>IT <b>CAREER</b> 3D</span>
+  </div>
+  <div class="chap-pill" id="chapPill">00 / START</div>
+  <div class="hdr-right">
+    <button class="sfx-btn" id="sfxBtn" aria-pressed="false" aria-label="効果音のオンオフ">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      <span id="sfxLbl">SOUND OFF</span>
+    </button>
+    <div class="score" id="scoreBox" aria-live="polite">SCORE <b id="scoreNum">0</b> / 10</div>
+  </div>
+</header>
+
+<main id="scroller" tabindex="0" aria-label="講座のページ。左右の矢印キーで移動できます">
+
+<!-- ==================== 00 スタート ==================== -->
+<section class="panel hero on" data-name="スタート" data-code="00 / START">
+  <div class="no">00</div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="eyebrow rise">IT出前講座 / 45 MIN / 3D DX EXPLORER</div>
+        <h1 class="rise" style="--d:1">好きなことは、<br><span class="hl">IT</span>で仕事になる。</h1>
+        <p class="lead rise" style="--d:2">今日は3Dの宇宙マップや、立体ジオラマで動くロボットのプチプログラミングを体験します。まず、好きなことを3つまで選んでください。最後にあなたの探検チケットが完成します。</p>
+        <div class="rise" style="--d:3;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="tag" id="likesCount">0 / 3 選択中</span>
+          <span class="src">タップして3つまで選ぼう</span>
+        </div>
+        <div class="chips rise" style="--d:3" id="likes" role="group" aria-label="好きなこと"></div>
+      </div>
+
+      <div class="hero-3d-stage rise" style="--d:2" id="heroStage">
+        <div class="hero-3d-rig" id="heroRig">
+          <div class="hud-float top-l">
+            <span>SHIMANE IT DX LAB</span>
+            <b>35.47°N 133.05°E</b>
+          </div>
+          <div class="slash-frame hero-photo">
+            <img src="assets/hero-future-lab.jpg" alt="青い光のデジタルスタジオでロボットやホログラム画面を囲んで開発する若者たち">
+          </div>
+          <canvas id="hero3d" aria-hidden="true"></canvas>
+          <div class="hud-float bot-r">
+            <span>TODAY'S 3D MISSIONS</span>
+            <b>3D宇宙マップ × ロボット開発 × AI探偵</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tickers rise" style="--d:4" aria-hidden="true">
+      <div class="ticker"><div>WEB ／ AI ／ GAME ／ DESIGN ／ DATA ／ CLOUD ／ ROBOT ／ SECURITY ／ RUBY ／ DX FACTORY ／ WEB ／ AI ／ GAME ／ DESIGN ／ DATA ／ CLOUD ／ ROBOT ／ SECURITY ／ RUBY ／ DX FACTORY ／ </div></div>
+      <div class="ticker rev"><div>3D UNIVERSE ／ SMART AGRI ／ MEDICAL AI ／ SCRATCH BLOCKS ／ FUTURE CAREER ／ 3D UNIVERSE ／ SMART AGRI ／ MEDICAL AI ／ SCRATCH BLOCKS ／ FUTURE CAREER ／ </div></div>
+    </div>
+
+    <div class="rise" style="--d:5;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <h3 style="font-size:clamp(16px,2vw,20px)">朝起きてから今まで、ITの仕事に何回助けられた？ 3Dカードをめくろう</h3>
+      <span class="tag" id="foundNum">0 / 6 発見</span>
+    </div>
+    <div class="tiles rise" style="--d:6" id="tiles"></div>
+  </div>
+</section>
+
+<!-- ==================== 01 真の3D宇宙空間 IT業界マップ（全画面） ==================== -->
+<section class="panel space-panel" data-name="① IT宇宙" data-code="01 / 3D IT UNIVERSE">
+  <div class="space-stage" id="spaceStage">
+    <img class="space-nebula" id="spaceNebula" src="assets/space-nebula.jpg" alt="" aria-hidden="true">
+    <canvas id="space3d" role="img" aria-label="3D宇宙空間に浮かぶIT業界のつながりマップ。星をタップすると詳細が表示されます"></canvas>
+
+    <div class="space-hud-top">
+      <div class="space-title-box">
+        <div class="eyebrow">CHAPTER 01 / 3D IT UNIVERSE</div>
+        <h2>IT業界は、<em>宇宙のようなつながり</em>。</h2>
+        <p class="src" style="margin-top:3px">星や文字をタップで詳細表示。ドラッグで3D回転／移動、2本指やホイールで拡大縮小できます。</p>
+      </div>
+      <div class="space-filters" id="filters" role="group" aria-label="表示の切り替え"></div>
+    </div>
+
+    <div class="space-hud-bot">
+      <button class="zoom" id="modeOrbit" aria-pressed="true" title="ドラッグで3D回転">3D回転</button>
+      <button class="zoom" id="modePan" aria-pressed="false" title="ドラッグで平行移動">移動</button>
+      <button class="zoom" id="autoSpin" aria-pressed="true" title="ゆっくり自動回転">自動回転</button>
+      <button class="zoom" id="zin" aria-label="拡大">＋</button>
+      <button class="zoom" id="zout" aria-label="縮小">−</button>
+      <span class="zoom-pct" id="zpct">100%</span>
+      <button class="zoom" id="zreset" aria-label="全体表示にもどす" style="font-size:13px">全体</button>
+      <span class="space-hint">星をタップでズーム＆つながり表示</span>
+    </div>
+
+    <div class="space-detail-wrap">
+      <div id="detail" aria-live="polite"></div>
+    </div>
+    <button id="reopenDetail" aria-label="選択中の星の説明を開く">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span>星の説明を見る</span>
+    </button>
+  </div>
+</section>
+
+<!-- ==================== 02 仕事の流れ ==================== -->
+<section class="panel" data-name="仕事の流れ" data-code="01B / WORKFLOW">
+  <div class="no">01</div>
+  <div class="wrap">
+    <div class="eyebrow rise">CHAPTER 01 / WORKFLOW GAME</div>
+    <h2 class="rise" style="--d:1">アプリができるまで。<em>正しい順</em>にタップ。</h2>
+    <p class="lead rise" style="--d:2">学校の「文化祭アプリ」を作るとします。最初にやる仕事から順に選んでください。プログラムを書くのは、全体の一部です。</p>
+
+    <div class="pipe-viz rise" style="--d:3" id="pipeViz">
+      <div class="pipe-step"><b>STEP 1</b>企画</div>
+      <div class="pipe-step"><b>STEP 2</b>設計</div>
+      <div class="pipe-step"><b>STEP 3</b>開発</div>
+      <div class="pipe-step"><b>STEP 4</b>テスト</div>
+      <div class="pipe-step"><b>STEP 5</b>運用</div>
+    </div>
+
+    <div class="card card-3d order rise" style="--d:4">
+      <div>
+        <div class="tag">ばらばらの仕事（タップで選ぶ）</div>
+        <div class="pool" id="pool1" style="margin-top:10px"></div>
+      </div>
+      <div>
+        <div class="tag">できあがる流れ</div>
+        <div class="slots" id="slots1" style="margin-top:10px"></div>
+        <p class="msg" id="msg1" aria-live="polite" style="margin-top:10px"></p>
+        <button class="btn ghost" id="re1" style="margin-top:6px">やり直す</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 03 ② 産業×IT（3Dホログラム都市テーブル） ==================== -->
+<section class="panel" data-name="② 産業×IT" data-code="02 / 3D INDUSTRY DX">
+  <div class="no">02</div>
+  <div class="wrap">
+    <div class="eyebrow rise">CHAPTER 02 / 10 MIN</div>
+    <h2 class="rise" style="--d:1">病院も田んぼも工場も、<em>ITが支えている</em>。</h2>
+    <div class="split rise" style="--d:2">
+      <div class="card" style="padding:12px">
+        <div class="town-3d-stage">
+          <div class="town-3d-deck">
+            <svg id="town" viewBox="0 0 800 480" role="group" aria-label="3Dホログラムのまちの地図。場所を選ぶとクイズが出ます"></svg>
+          </div>
+        </div>
+        <p class="src" style="padding:0 8px">3Dレーダー上の施設をタップ。5つ全部に答えよう。</p>
+      </div>
+      <div class="card card-3d" id="quiz" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 04 プチプログラミング：3Dジオラマ収穫ロボット ==================== -->
+<section class="panel" data-name="プチ開発" data-code="02B / 3D SCRATCH ROBOT">
+  <div class="no">03</div>
+  <div class="wrap">
+    <div class="eyebrow rise">MINI PROGRAMMING / SCRATCH × 3D SMART AGRI</div>
+    <h2 class="rise" style="--d:1">ロボットを動かして、<em>作物を収穫</em>しよう！</h2>
+    <p class="lead rise" style="--d:2">スクラッチ風のブロックを組み合わせて、3Dの畑で農業ロボット「AGRI-BOT」を動かそう。ステージ1をクリアするとスコア＋1！</p>
+
+    <div class="stage-tabs rise" style="--d:3" id="stageTabs" role="tablist" aria-label="ステージ選択"></div>
+
+    <div class="prog-layout rise" style="--d:4">
+      <!-- Left: Scratch Studio -->
+      <div class="card" style="padding:14px">
+        <div class="scratch-grid">
+          <div class="palette-box">
+            <div class="pal-cat">うごき（青）</div>
+            <button class="sblock c-motion" data-add="move">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              <span>1マス すすむ</span>
+            </button>
+            <button class="sblock c-motion" data-add="right">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+              <span>右に 90° まわる</span>
+            </button>
+            <button class="sblock c-motion" data-add="left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>左に 90° まわる</span>
+            </button>
+
+            <div class="pal-cat" style="margin-top:6px">アクション（緑）</div>
+            <button class="sblock c-action" data-add="harvest">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22V12"/><path d="M12 12C12 7 7 4 3 5c0 5 3 9 9 7Z"/><path d="M12 12c0-5 5-8 9-7 0 5-3 9-9 7Z"/></svg>
+              <span>作物を しゅうかく</span>
+            </button>
+
+            <div class="pal-cat" style="margin-top:6px">せいぎょ（オレンジ）</div>
+            <button class="sblock c-ctrl" data-add="repeat">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              <span>くりかえす (3回)</span>
+            </button>
+            <p class="src" style="margin-top:auto;line-height:1.45">タップで右に追加！「くりかえす」の中をタップするとループの中に入れられます。</p>
+          </div>
+
+          <div class="script-area" id="scriptArea">
+            <div class="sblock c-event">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#059669" stroke="#020a1f" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              <span>スタートが押されたとき</span>
+            </div>
+            <div class="script-stack" id="scriptStack"></div>
+            <div class="drop-hint active-target" id="mainTarget" role="button" tabindex="0">＋ メインの最後につなげる（選択中）</div>
+          </div>
+        </div>
+
+        <div class="prog-controls">
+          <button class="btn em" id="runProg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>じっこう</span>
+          </button>
+          <button class="btn ghost" id="resetBot">もどす</button>
+          <button class="btn ghost" id="clearProg">ぜんぶ消す</button>
+          <button class="btn ghost" id="hintProg">ヒント</button>
+          <button class="speed-btn" id="speedBtn" aria-label="実行スピード切替">SPEED: 1x</button>
+        </div>
+        <p class="msg" id="progMsg" aria-live="polite" style="margin-top:8px"></p>
+      </div>
+
+      <!-- Right: 3D Extruded Smart-Farm Diorama -->
+      <div class="card farm-card">
+        <div class="farm-hud">
+          <img class="farm-hud-bg" src="assets/industry-agri.jpg" alt="" aria-hidden="true">
+          <div>
+            <div class="farm-stat">HARVEST <b id="harvCount">0</b> / <span id="harvTotal">3</span></div>
+            <div class="farm-rule" id="stageDesc">作物のマスに乗って「作物をしゅうかく」しよう！</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <button class="cam-toggle" id="camToggle" aria-label="カメラ視点切替">3D視点</button>
+            <span class="tag" id="botStatus">READY</span>
+          </div>
+        </div>
+
+        <div class="arena-perspective">
+          <div class="arena-wrap" id="arenaWrap">
+            <div class="arena-grid" id="arenaGrid" aria-label="3Dロボットが動く畑のフィールド"></div>
+            <div id="botLayer">
+              <div id="agriBot">
+                <div class="bot-shadow"></div>
+                <div id="agriBotInner">
+                  <svg viewBox="0 0 84 84" width="100%" height="100%" aria-label="3D収穫ロボット">
+                    <defs>
+                      <linearGradient id="botBody" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="55%" stop-color="#cde6ff"/>
+                        <stop offset="100%" stop-color="#7eb3f5"/>
+                      </linearGradient>
+                      <linearGradient id="botBeam" x1="0" y1="0.5" x2="1" y2="0.5">
+                        <stop offset="0%" stop-color="rgba(56,238,255,.55)"/>
+                        <stop offset="100%" stop-color="rgba(56,238,255,0)"/>
+                      </linearGradient>
+                    </defs>
+                    <!-- Volumetric Headlight Cone -->
+                    <polygon points="64,28 84,12 84,72 64,56" fill="url(#botBeam)"/>
+                    <!-- Extruded Dark 3D Chassis Base -->
+                    <rect x="12" y="21" width="52" height="48" rx="13" fill="#0c2659"/>
+                    <!-- Left & Right Heavy Treads -->
+                    <rect x="14" y="8" width="48" height="13" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+                    <rect x="14" y="63" width="48" height="13" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+                    <!-- Metallic Gold Harvester Arms -->
+                    <path d="M59 23 L73 16 L75 25 L63 29 Z" fill="#ffd84a" stroke="#fff2b2" stroke-width="1"/>
+                    <path d="M59 61 L73 68 L75 59 L63 55 Z" fill="#ffd84a" stroke="#fff2b2" stroke-width="1"/>
+                    <!-- Glossy White-Ceramic Top Shell -->
+                    <rect x="12" y="16" width="52" height="48" rx="13" fill="url(#botBody)" stroke="#38eeff" stroke-width="2.6"/>
+                    <!-- Solar Tech Core -->
+                    <rect x="18" y="24" width="19" height="32" rx="6" fill="#0b2868" stroke="#38eeff" stroke-width="1.2"/>
+                    <line x1="22" y1="32" x2="33" y2="32" stroke="#38eeff" stroke-width="2"/>
+                    <line x1="22" y1="40" x2="33" y2="40" stroke="#38eeff" stroke-width="2"/>
+                    <line x1="22" y1="48" x2="33" y2="48" stroke="#38eeff" stroke-width="2"/>
+                    <!-- Glossy Glass Face Visor -->
+                    <rect x="41" y="22" width="17" height="36" rx="7" fill="#020a1f" stroke="#478dff" stroke-width="1.2"/>
+                    <rect x="43" y="24" width="4" height="14" rx="2" fill="rgba(255,255,255,.18)"/>
+                    <g id="botEyes">
+                      <circle cx="50" cy="32" r="3.8" fill="#38eeff"/>
+                      <circle cx="50" cy="48" r="3.8" fill="#38eeff"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="clear-banner" id="clearBanner">
+            <span class="tag" style="background:rgba(255,216,74,.22);color:var(--yel);border-color:var(--yel)">MISSION CLEAR!</span>
+            <h3>ぜんぶ収穫できた！</h3>
+            <p id="clearText">3Dロボットが正確に作物を収穫しました！</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+              <button class="btn yel" id="nextStageBtn">次のステージへ →</button>
+              <button class="btn ghost" id="closeClearBtn">とじる</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 05 ③ 求められる力 ==================== -->
+<section class="panel" data-name="③ 求められる力" data-code="03 / AI & SKILLS">
+  <div class="no">04</div>
+  <div class="wrap">
+    <div class="eyebrow rise">CHAPTER 03 / 12 MIN</div>
+    <h2 class="rise" style="--d:1">AIを<em>使う側</em>に回ろう。</h2>
+    <div class="split rise" style="--d:2">
+      <div class="card card-3d">
+        <div class="tag">ゲーム：AIのまちがいを見つけろ</div>
+        <p style="margin:8px 0;font-size:14px;color:var(--ink-soft)">AIに「島根県について教えて」と聞きました。4つの文のうち、まちがっている2つの文をタップ。</p>
+        <div class="ai" id="ai"></div>
+        <p class="msg" id="msgAi" aria-live="polite" style="margin-top:8px"></p>
+      </div>
+      <div class="card card-3d" style="display:flex;flex-direction:column;gap:14px">
+        <div class="ai-stat-row">
+          <div>
+            <div class="big" id="statPct">83.3%</div>
+            <p style="font-size:14px;margin-top:4px;color:var(--ink-soft)">の高校生が、生成AIを日常的に使っています。社会人（Z世代）は56.7%。みなさんは大人より先に進んでいます。</p>
+          </div>
+          <div class="slash-frame ai-thumb">
+            <img src="assets/ai-collab.jpg" alt="青い光のスタジオでAIホログラムとアイデアを形にする高校生デザイナー">
+          </div>
+        </div>
+        <p class="src" style="margin-top:-6px">サイバーエージェント次世代生活研究所「世代別の生成AI利用実態調査」2026年</p>
+        <div class="pow">
+          <div><b>問いを立てる</b>何を解決したいかを言葉にする</div>
+          <div><b>確かめる</b>AIの答えをうのみにしない</div>
+          <div><b>組み合わせる</b>好きな分野とITをつなぐ</div>
+        </div>
+        <p style="font-size:13.5px;color:var(--mute)">文系・理系は関係ありません。2030年にはIT人材が約45万人足りなくなると試算されています（経済産業省 2019年）。</p>
+      </div>
+    </div>
+    <h3 class="rise" style="--d:3">あなたの「好き」× IT ＝ こんな仕事</h3>
+    <div class="jobs rise" style="--d:4" id="jobs"></div>
+  </div>
+</section>
+
+<!-- ==================== 06 ④ 情報Ⅰ ==================== -->
+<section class="panel" data-name="④ 情報Ⅰ" data-code="04 / INFO I">
+  <div class="no">05</div>
+  <div class="wrap">
+    <div class="eyebrow rise">CHAPTER 04 / 8 MIN</div>
+    <h2 class="rise" style="--d:1">「情報Ⅰ」は、<em>仕事の練習</em>だ。</h2>
+    <div class="split rise" style="--d:2">
+      <div class="card card-3d">
+        <div class="tag">ゲーム：文化祭のたこ焼き屋の行列をさばけ</div>
+        <p style="margin:8px 0;font-size:14px;color:var(--ink-soft)">待ち時間を表示するプログラムを作ります。命令を実行する順にタップ。</p>
+        <div class="order" style="gap:12px">
+          <div class="pool" id="pool2"></div>
+          <div>
+            <div class="slots" id="slots2"></div>
+            <p class="msg" id="msg2" aria-live="polite" style="margin-top:8px"></p>
+            <button class="btn ghost" id="re2" style="margin-top:4px">やり直す</button>
+          </div>
+        </div>
+        <div class="run">
+          <label for="people" style="font-size:13.5px;font-weight:700">動かしてみる：並んでいる人数 <b id="pn" style="color:var(--yel)">8</b>人</label>
+          <input type="range" id="people" min="1" max="30" value="8">
+          <div class="queue-viz" id="queueViz" aria-hidden="true"></div>
+          <div class="out" id="out" aria-live="polite">待ち時間 16分</div>
+        </div>
+      </div>
+      <div class="card card-3d" style="display:flex;flex-direction:column;gap:12px">
+        <h3 style="font-size:18px">授業の4つの単元は、そのまま仕事につながる</h3>
+        <div class="map">
+          <div><span>情報社会の問題解決</span><i></i><span>企画・プロジェクト管理</span></div>
+          <div><span>コミュニケーションと情報デザイン</span><i></i><span>デザイナー・Web制作</span></div>
+          <div><span>コンピュータとプログラミング</span><i></i><span>エンジニア・ゲーム開発</span></div>
+          <div><span>ネットワークとデータの活用</span><i></i><span>インフラ・AI・データ分析</span></div>
+        </div>
+        <p style="font-size:13.5px;color:var(--ink-soft)">大学入学共通テストでも「情報Ⅰ」が出題され、国立大学では原則必須です。平均点は2025年の69.26点から2026年は56.59点に下がりました。苦手な人が多いぶん、差がつく科目です。</p>
+        <p class="src">大学入試センター発表の平均点</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 07 ⑤ 進路 ==================== -->
+<section class="panel" data-name="⑤ 進路" data-code="05 / PATHWAYS">
+  <div class="no">06</div>
+  <div class="wrap">
+    <div class="eyebrow rise">CHAPTER 05 / 5 MIN</div>
+    <h2 class="rise" style="--d:1">ITへの道は、<em>1本じゃない</em>。</h2>
+    <div class="split rise" style="--d:2">
+      <div class="card" style="padding:12px">
+        <svg id="route" viewBox="0 0 900 430" role="group" aria-label="高校卒業後の進路の図"></svg>
+        <p class="src" style="padding:4px 8px">道をタップすると説明が出ます。</p>
+      </div>
+      <div class="card card-3d" id="rdetail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 08 まとめ（3Dホログラム傾きチケット） ==================== -->
+<section class="panel" data-name="まとめ" data-code="06 / 3D EXPLORER PASS">
+  <div class="no">07</div>
+  <div class="wrap">
+    <div class="eyebrow rise">RESULT / 3D HOLOGRAPHIC PASS</div>
+    <h2 class="rise" style="--d:1">今日のあなたの<em>探検チケット</em></h2>
+    <div class="ticket-stage rise" style="--d:2" id="ticketStage">
+      <div class="ticket" id="result"></div>
+    </div>
+    <p class="src">このチケットは画面のスクリーンショットで持ち帰れます。名前などの情報は保存も送信もしていません。</p>
+    <div class="next rise" style="--d:3">
+      <div><b>STEP 1</b>情報Ⅰの授業で、プログラムを1つ自分で動かしてみる。</div>
+      <div><b>STEP 2</b>AIの答えを、今日1回だけ自分で確かめてみる。</div>
+      <div><b>STEP 3</b>気になった仕事の名前を、家で検索してみる。</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav aria-label="ページ移動">
+  <button class="arrow" id="prev" aria-label="前のページへ">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  </button>
+  <div class="dots" id="dots"></div>
+  <button class="arrow" id="next" aria-label="次のページへ">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </button>
+</nav>
+
+<script>
+"use strict";
+/* 入力は選択操作だけ。文字はすべて textContent で入れ、外部送信・保存はしない */
+const $=(q,r=document)=>r.querySelector(q);
+const h=(t,a={},...c)=>{
+  const e=document.createElement(t);
+  for(const k in a){
+    if(k==="class")e.className=a[k];
+    else if(k==="text")e.textContent=a[k];
+    else e.setAttribute(k,a[k]);
+  }
+  c.forEach(x=>{if(x!=null)e.append(x);});
+  return e;
+};
+const NS="http://www.w3.org/2000/svg";
+const s=(t,a={},txt)=>{
+  const e=document.createElementNS(NS,t);
+  for(const k in a)e.setAttribute(k,a[k]);
+  if(txt!=null)e.textContent=txt;
+  return e;
+};
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const DPR=()=>Math.min(window.devicePixelRatio||1,2.5);
+
+/* ---------- Optional Subtle WebAudio Synth ---------- */
+let sfxOn=false,audioCtx=null;
+function playTone(freq,dur=0.09,type="sine",vol=0.08,slide=0){
+  if(!sfxOn)return;
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime);
+    if(slide)o.frequency.exponentialRampToValueAtTime(slide,audioCtx.currentTime+dur);
+    g.gain.setValueAtTime(vol,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+dur);
+    o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur);
+  }catch{}
+}
+const sfx={
+  tap:()=>playTone(540,.06,"triangle",.06,740),
+  ok:()=>{playTone(587,.09,"sine",.08);setTimeout(()=>playTone(880,.15,"sine",.09),85);},
+  ng:()=>playTone(210,.16,"sawtooth",.06,140),
+  step:()=>playTone(360,.06,"triangle",.05,420),
+  harvest:()=>{playTone(660,.08,"sine",.08);setTimeout(()=>playTone(990,.12,"triangle",.08),65);},
+  win:()=>{[523,659,784,1046].forEach((f,i)=>setTimeout(()=>playTone(f,.16,"triangle",.09),i*90));}
+};
+$("#sfxBtn").addEventListener("click",()=>{
+  sfxOn=!sfxOn;
+  $("#sfxBtn").setAttribute("aria-pressed",String(sfxOn));
+  $("#sfxLbl").textContent=sfxOn?"SOUND ON":"SOUND OFF";
+  if(sfxOn)sfx.ok();
+});
+
+/* ---------- Retina High-DPI Celebration Particle Overlay ---------- */
+const fxC=$("#fx"),fxCtx=fxC.getContext("2d");
+let fxW=0,fxH=0,sparks=[];
+function sizeFx(){
+  const d=DPR();fxW=innerWidth;fxH=innerHeight;
+  fxC.width=Math.round(fxW*d);fxC.height=Math.round(fxH*d);
+  fxCtx.setTransform(d,0,0,d,0,0);
+}
+sizeFx();addEventListener("resize",sizeFx);
+function burst(x=innerWidth/2,y=innerHeight/2,count=30){
+  if(reduce)return;
+  const cols=["#38eeff","#ffd84a","#10d998","#ffffff","#478dff"];
+  for(let i=0;i<count;i++){
+    const a=Math.random()*Math.PI*2,sp=2.8+Math.random()*6.8;
+    sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2,sz:3+Math.random()*5,col:cols[i%cols.length],life:1,rot:Math.random()*6,vr:(Math.random()-.5)*.26});
+  }
+}
+function tickFx(){
+  fxCtx.clearRect(0,0,fxW,fxH);
+  for(let i=sparks.length-1;i>=0;i--){
+    const p=sparks[i];
+    p.x+=p.vx;p.y+=p.vy;p.vy+=0.15;p.vx*=0.985;p.life-=0.022;p.rot+=p.vr;
+    if(p.life<=0){sparks.splice(i,1);continue;}
+    fxCtx.save();fxCtx.globalAlpha=Math.max(0,p.life);
+    fxCtx.translate(p.x,p.y);fxCtx.rotate(p.rot);fxCtx.fillStyle=p.col;
+    fxCtx.fillRect(-p.sz/2,-p.sz/2,p.sz,p.sz*0.6);fxCtx.restore();
+  }
+  requestAnimationFrame(tickFx);
+}
+if(!reduce)tickFx();
+
+/* ---------- 3D Specular Tilt for Cards, Hero Rig & Holographic Ticket ---------- */
+if(!reduce){
+  document.querySelectorAll(".card-3d").forEach(el=>{
+    el.addEventListener("pointermove",e=>{
+      const r=el.getBoundingClientRect();
+      el.style.setProperty("--mx",((e.clientX-r.left)/r.width*100).toFixed(1)+"%");
+      el.style.setProperty("--my",((e.clientY-r.top)/r.height*100).toFixed(1)+"%");
+    });
+  });
+  const hStage=$("#heroStage"),hRig=$("#heroRig");
+  hStage.addEventListener("pointermove",e=>{
+    const r=hStage.getBoundingClientRect();
+    const nx=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;
+    hRig.style.transform=`rotateY(${(nx*13).toFixed(2)}deg) rotateX(${(-ny*10).toFixed(2)}deg)`;
+  });
+  hStage.addEventListener("pointerleave",()=>{hRig.style.transform="";});
+
+  const tStage=$("#ticketStage"),tEl=$("#result");
+  tStage.addEventListener("pointermove",e=>{
+    const r=tEl.getBoundingClientRect();
+    const nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;
+    tEl.style.setProperty("--mx",(nx*100).toFixed(1)+"%");
+    tEl.style.setProperty("--my",(ny*100).toFixed(1)+"%");
+    tEl.style.transform=`rotateY(${((nx-.5)*12).toFixed(2)}deg) rotateX(${(-(ny-.5)*9).toFixed(2)}deg)`;
+  });
+  tStage.addEventListener("pointerleave",()=>{tEl.style.transform="";});
+}
+
+/* ---------- App State & Score (/ 10) ---------- */
+const state={likes:[],score:{},liked:null,badges:{space:false,robot:false,ai:false}};
+const addScore=(key,n=1,cx,cy)=>{
+  const prev=state.score[key]||0;
+  state.score[key]=n;
+  const t=Object.values(state.score).reduce((a,b)=>a+b,0);
+  $("#scoreNum").textContent=t;
+  if(n>prev){
+    const box=$("#scoreBox");box.classList.remove("bump");void box.offsetWidth;box.classList.add("bump");
+    burst(cx||innerWidth/2,cy||innerHeight*0.38,34);
+    sfx.ok();
+  }
+  renderResult();
+};
+const clickable=(el,fn)=>{
+  el.setAttribute("tabindex","0");el.setAttribute("role","button");
+  el.addEventListener("click",fn);
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fn(e);}});
+};
+
+/* ---------- Page Navigation ---------- */
+const sc=$("#scroller"),panels=[...document.querySelectorAll(".panel")];
+let cur=0,lock=0,warpPulse=0;
+const dots=$("#dots");
+panels.forEach((p,i)=>{
+  const d=h("button",{class:"dot","aria-label":p.dataset.name+"へ"},h("i"),h("span",{text:p.dataset.name}));
+  d.addEventListener("click",()=>{sfx.tap();go(i);});
+  dots.append(d);
+});
+function go(i){
+  i=Math.max(0,Math.min(panels.length-1,i));
+  if(i!==cur)warpPulse=1;
+  sc.scrollTo({left:i*sc.clientWidth,behavior:reduce?"auto":"smooth"});
+}
+let statAnimated=false;
+function sync(){
+  const i=Math.round(sc.scrollLeft/(sc.clientWidth||1));
+  cur=i;
+  [...dots.children].forEach((d,k)=>d.setAttribute("aria-current",k===i?"true":"false"));
+  $("#prev").disabled=i===0;
+  $("#next").disabled=i===panels.length-1;
+  $("#bar").style.width=((i+1)/panels.length*100)+"%";
+  $("#chapPill").textContent=panels[i].dataset.code||"";
+  if(i===5&&!statAnimated&&!reduce){statAnimated=true;animateStatPct();}
+}
+function animateStatPct(){
+  const el=$("#statPct"),target=83.3,t0=performance.now();
+  function step(now){
+    const p=Math.min(1,(now-t0)/1100),eased=1-Math.pow(1-p,3);
+    el.textContent=(target*eased).toFixed(1)+"%";
+    if(p<1)requestAnimationFrame(step);else el.textContent="83.3%";
+  }
+  requestAnimationFrame(step);
+}
+sc.addEventListener("scroll",sync,{passive:true});
+$("#prev").addEventListener("click",()=>{sfx.tap();go(cur-1);});
+$("#next").addEventListener("click",()=>{sfx.tap();go(cur+1);});
+document.addEventListener("keydown",e=>{
+  if(e.target.matches("input,button,select"))return;
+  if(e.key==="ArrowRight")go(cur+1);
+  if(e.key==="ArrowLeft")go(cur-1);
+});
+sc.addEventListener("wheel",e=>{
+  if(e.target.closest("#spaceStage")||e.target.closest(".script-area"))return;
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  const p=panels[cur],down=e.deltaY>0;
+  if(p.scrollHeight>p.clientHeight+2&&(down?p.scrollTop+p.clientHeight<p.scrollHeight-2:p.scrollTop>2))return;
+  e.preventDefault();
+  const now=Date.now();if(now<lock||Math.abs(e.deltaY)<12)return;
+  lock=now+720;go(cur+(down?1:-1));
+},{passive:false});
+const io=new IntersectionObserver(es=>es.forEach(x=>{
+  if(x.isIntersecting)x.target.classList.add("on");
+  else x.target.classList.remove("on");
+}),{root:sc,threshold:.45});
+panels.forEach(p=>io.observe(p));
+addEventListener("resize",()=>go(cur));
+sync();
+
+/* ---------- 3D Math Utilities (Shared by Background, Hero Core & 3D IT Universe) ---------- */
+function rot3D(x,y,z,yaw,pitch){
+  const cy=Math.cos(yaw),sy=Math.sin(yaw);
+  const x1=x*cy-z*sy,z1=x*sy+z*cy;
+  const cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const y2=y*cp-z1*sp,z2=y*sp+z1*cp;
+  return{x:x1,y:y2,z:z2};
+}
+/* Icosahedron Geometry */
+const PHI=(1+Math.sqrt(5))/2;
+const ICO_V=[
+  [-1,PHI,0],[1,PHI,0],[-1,-PHI,0],[1,-PHI,0],
+  [0,-1,PHI],[0,1,PHI],[0,-1,-PHI],[0,1,-PHI],
+  [PHI,0,-1],[PHI,0,1],[-PHI,0,-1],[-PHI,0,1]
+].map(([x,y,z])=>{const l=Math.hypot(x,y,z);return[x/l,y/l,z/l];});
+const ICO_F=[
+  [0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],
+  [1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],
+  [3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],
+  [4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]
+];
+const OCT_V=[[0,-1,0],[1,0,0],[0,0,1],[-1,0,0],[0,0,-1],[0,1,0]];
+const OCT_F=[[0,1,2],[0,2,3],[0,3,4],[0,4,1],[5,2,1],[5,3,2],[5,4,3],[5,1,4]];
+
+function drawLitPoly(ctx,verts,faces,cx,cy,radius,yaw,pitch,baseRGB,rimHex,wireOnly=false){
+  const tv=verts.map(([x,y,z])=>{
+    const r=rot3D(x*radius,y*radius,z*radius,yaw,pitch);
+    const s=420/(420+r.z);
+    return{x:cx+r.x*s,y:cy+r.y*s,z:r.z,rx:r.x,ry:r.y,rz:r.z};
+  });
+  const sorted=faces.map(f=>{
+    const a=tv[f[0]],b=tv[f[1]],c=tv[f[2]];
+    const ux=b.rx-a.rx,uy=b.ry-a.ry,uz=b.rz-a.rz;
+    const vx=c.rx-a.rx,vy=c.ry-a.ry,vz=c.rz-a.rz;
+    const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+    const nl=Math.hypot(nx,ny,nz)||1;
+    const cz=(a.z+b.z+c.z)/3;
+    return{a,b,c,nx:nx/nl,ny:ny/nl,nz:nz/nl,cz};
+  }).sort((p,q)=>q.cz-p.cz);
+
+  for(const f of sorted){
+    if(!wireOnly&&f.nz>0.12)continue;
+    ctx.beginPath();
+    ctx.moveTo(f.a.x,f.a.y);ctx.lineTo(f.b.x,f.b.y);ctx.lineTo(f.c.x,f.c.y);ctx.closePath();
+    if(!wireOnly){
+      // Studio light from top-left-front (-0.5, -0.6, -0.7)
+      const diff=Math.max(0.15,(-f.nx*0.48-f.ny*0.58-f.nz*0.72));
+      const spec=Math.pow(Math.max(0,diff),7)*0.55;
+      const r=Math.min(255,Math.round(baseRGB[0]*diff+255*spec));
+      const g=Math.min(255,Math.round(baseRGB[1]*diff+255*spec));
+      const b=Math.min(255,Math.round(baseRGB[2]*diff+255*spec));
+      ctx.fillStyle=`rgba(${r},${g},${b},0.88)`;
+      ctx.fill();
+    }
+    ctx.strokeStyle=rimHex;
+    ctx.lineWidth=wireOnly?1.15:0.9;
+    ctx.stroke();
+  }
+}
+
+/* ---------- Retina High-DPI 3D Floating Polyhedra Background (#bg) ---------- */
+(function(){
+  const c=$("#bg"),ctx=c.getContext("2d");
+  let W=0,H=0,mx=0.5,my=0.5;
+  function size(){
+    const d=DPR();W=innerWidth;H=innerHeight;
+    c.width=Math.round(W*d);c.height=Math.round(H*d);
+    ctx.setTransform(d,0,0,d,0,0);
+  }
+  size();addEventListener("resize",size);
+  addEventListener("pointermove",e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight;},{passive:true});
+  const shapes=[
+    {x:.14,y:.22,r:48,s:.38,p:0.4,k:"ico"},
+    {x:.86,y:.18,r:62,s:-.28,p:1.2,k:"ico"},
+    {x:.78,y:.78,r:52,s:.34,p:2.5,k:"oct"},
+    {x:.18,y:.82,r:44,s:-.42,p:4.1,k:"oct"},
+    {x:.52,y:.14,r:34,s:.52,p:5.0,k:"oct"}
+  ];
+  const dust=Array.from({length:48},()=>({x:Math.random()*2,y:Math.random(),z:.3+Math.random()*.9,vx:(Math.random()-.5)*.0003,vy:(Math.random()-.5)*.0003}));
+
+  function draw(now){
+    const t=(now||0)*0.001;
+    ctx.clearRect(0,0,W,H);
+    if(cur!==1){
+      const off=(sc.scrollLeft/(sc.scrollWidth||1))*.8;
+      const px=(mx-.5)*34,py=(my-.5)*22;
+      shapes.forEach(sh=>{
+        const sx=((sh.x-off*0.5+2)%1.2)*W-W*0.08+px*0.6;
+        const sy=sh.y*H+Math.sin(t*0.7+sh.p)*14+py*0.6;
+        drawLitPoly(ctx,sh.k==="ico"?ICO_V:OCT_V,sh.k==="ico"?ICO_F:OCT_F,sx,sy,sh.r,t*sh.s+sh.p,t*sh.s*0.7,[22,92,225],"rgba(56,238,255,.24)",true);
+      });
+      dust.forEach(p=>{
+        const x=((p.x-off+2)%2)*W-W*0.25+px*p.z,y=p.y*H+py*p.z;
+        ctx.fillStyle=p.z>0.85?"rgba(56,238,255,.65)":"rgba(120,185,255,.38)";
+        ctx.beginPath();ctx.arc(x,y,1.3+p.z*1.1,0,Math.PI*2);ctx.fill();
+        p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>2)p.vx*=-1;if(p.y<0||p.y>1)p.vy*=-1;
+      });
+      if(warpPulse>0.02){
+        ctx.strokeStyle=`rgba(56,238,255,${(warpPulse*.3).toFixed(3)})`;
+        ctx.lineWidth=1.6;
+        for(let k=0;k<8;k++){
+          const yy=(k+.5)/8*H;
+          ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(W*warpPulse,yy);ctx.stroke();
+        }
+        warpPulse*=0.89;
+      }
+    }
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  draw(0);
+})();
+
+/* ---------- Hero Live 3D Rotating Crystal Core (#hero3d) ---------- */
+(function(){
+  const c=$("#hero3d"),ctx=c.getContext("2d");
+  let S=185;
+  function size(){
+    const d=DPR();S=c.clientWidth||185;
+    c.width=Math.round(S*d);c.height=Math.round(S*d);
+    ctx.setTransform(d,0,0,d,0,0);
+  }
+  size();addEventListener("resize",size);
+  function draw(now){
+    const t=(now||0)*0.001;
+    ctx.clearRect(0,0,S,S);
+    const cx=S/2,cy=S/2;
+    if(cur===0||sc.scrollLeft<innerWidth){
+      // Soft radial core glow
+      const g=ctx.createRadialGradient(cx,cy,4,cx,cy,S*0.46);
+      g.addColorStop(0,"rgba(56,238,255,.45)");
+      g.addColorStop(0.55,"rgba(26,102,255,.16)");
+      g.addColorStop(1,"rgba(2,10,31,0)");
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,S*0.46,0,Math.PI*2);ctx.fill();
+
+      // 2 Tilted 3D Orbital Rings
+      [0.72,-0.55].forEach((tilt,idx)=>{
+        ctx.beginPath();
+        for(let i=0;i<=48;i++){
+          const a=(i/48)*Math.PI*2;
+          const r=rot3D(Math.cos(a)*S*0.4,Math.sin(a)*S*0.4,0,t*(idx?-.65:.85),tilt+Math.sin(t*.5)*0.2);
+          const sc=320/(320+r.z);
+          const px=cx+r.x*sc,py=cy+r.y*sc;
+          if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+        }
+        ctx.strokeStyle=idx?"rgba(255,216,74,.65)":"rgba(56,238,255,.78)";
+        ctx.lineWidth=1.6;ctx.stroke();
+      });
+
+      // Shaded 3D Inner Crystal Icosahedron
+      drawLitPoly(ctx,ICO_V,ICO_F,cx,cy,S*0.24,t*0.75,t*0.52,[44,165,255],"rgba(210,250,255,.85)",false);
+      // Outer Wireframe Octahedron Cage
+      drawLitPoly(ctx,OCT_V,OCT_F,cx,cy,S*0.33,-t*0.5,t*0.4,[56,238,255],"rgba(140,245,255,.45)",true);
+    }
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  draw(0);
+})();
+
+/* ---------- 00 好きなこと & 3D Flip Tiles ---------- */
+const LIKES=[
+ ["ゲーム","make","ゲームプランナー / ゲームエンジニア","遊びのルールを考え、動く形にする。"],
+ ["音楽","ana","音楽配信のデータサイエンティスト","聞かれ方のデータから「次のおすすめ」を作る。"],
+ ["スポーツ","ana","スポーツアナリスト","試合の映像や数字を分析して作戦を支える。"],
+ ["絵・デザイン","make","UIデザイナー","アプリの画面を、迷わず使える形に設計する。"],
+ ["食べもの","sup","飲食店システムのエンジニア","注文や在庫の仕組みでお店を助ける。"],
+ ["動物・自然","sup","スマート農業エンジニア","ドローンやセンサーで農家の仕事を軽くする。"],
+ ["ファッション","plan","ネットショップのWebディレクター","売り場をネット上に作り、全国に届ける。"],
+ ["人を助ける","sup","医療・福祉システムのエンジニア","病院や介護の現場の記録や連絡を支える。"],
+ ["乗りもの","make","組込みエンジニア","車や電車を動かす機械の中のプログラムを作る。"],
+ ["数学・パズル","ana","AIエンジニア / セキュリティエンジニア","論理の力でAIを作り、攻撃から守る。"],
+ ["動画・SNS","plan","Webマーケター","データを見て、伝わる発信の作戦を立てる。"],
+ ["ものづくり","make","ロボットエンジニア","工場の機械を自動で動かす仕組みを作る。"]
+];
+LIKES.forEach(([name])=>{
+  const b=h("button",{class:"chip","aria-pressed":"false",text:name});
+  b.addEventListener("click",()=>{
+    const i=state.likes.indexOf(name);
+    if(i>=0){state.likes.splice(i,1);sfx.tap();}
+    else{
+      if(state.likes.length>=3){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");sfx.ng();return;}
+      state.likes.push(name);sfx.tap();
+    }
+    b.setAttribute("aria-pressed",String(state.likes.includes(name)));
+    $("#likesCount").textContent=state.likes.length+" / 3 選択中";
+    renderJobs();renderResult();
+  });
+  $("#likes").append(b);
+});
+
+const TILE_ICONS=[
+  `<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M5 3L2 6M22 6l-3-3"/>`,
+  `<path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/>`,
+  `<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 17l-2 4M16 17l2 4M8.5 14h.01M15.5 14h.01"/>`,
+  `<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9v6M11 9v6M14 9v6M17 9v6"/>`,
+  `<polygon points="5 3 19 12 5 21 5 3"/>`,
+  `<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>`
+];
+const TILES=[
+  ["目覚ましアラーム","スマホの基本ソフトを作るエンジニア"],
+  ["天気アプリ","気象データを処理するデータエンジニア"],
+  ["バス・電車の時刻","運行システムを作るシステムエンジニア"],
+  ["コンビニのレジ","レジと在庫をつなぐシステムの開発者"],
+  ["SNS・動画","おすすめを決めるAIのエンジニア"],
+  ["学校のタブレット","ネットワークを守るインフラエンジニア"]
+];
+let found=0;
+TILES.forEach(([f,b],i)=>{
+  const ico=s("svg",{viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"});
+  ico.innerHTML=TILE_ICONS[i];
+  const t=h("button",{class:"tile","aria-pressed":"false"},
+    h("span",{class:"in"},
+      h("span",{class:"f"},
+        h("span",{class:"f-top"},h("small",{text:"0"+(i+1)}),ico),
+        h("span",{text:f})
+      ),
+      h("span",{class:"b"},
+        h("small",{text:"うらで働く人"}),
+        h("span",{text:b})
+      )
+    )
+  );
+  let discovered=false;
+  t.addEventListener("click",()=>{
+    const next=t.getAttribute("aria-pressed")==="true"?"false":"true";
+    t.setAttribute("aria-pressed",next);
+    if(!discovered){
+      discovered=true;found++;
+      $("#foundNum").textContent=found+" / 6 発見";
+      const r=t.getBoundingClientRect();
+      burst(r.left+r.width/2,r.top+r.height/2,16);
+      sfx.ok();
+    }else sfx.tap();
+  });
+  $("#tiles").append(t);
+});
+
+/* =====================================================================
+   01 TRUE REAL-TIME 3D PLANETARY IT UNIVERSE (FULL-SCREEN RETINA 3D)
+   ===================================================================== */
+const N={
+ hub:{l:"IT業界",t:"hub",x:0,y:-10,z:0,r:46,d:"コンピュータとネットを使って、世の中の困りごとを解決する仕事の集まり。5つの領域が3D宇宙の星座のように立体的に支え合っています。",ex:"スマホ、ゲーム、ネット通販、学校のタブレット",fit:"だれにでも入口がある"},
+ web:{l:"Web・ネット",t:"field",x:0,y:-165,z:75,r:28,d:"ネット上のサービスを作って届ける領域。SNS、動画配信、ネット通販など。",ex:"動画アプリ、フリマアプリ、検索",fit:"新しいものを早く試したい人"},
+ soft:{l:"ソフトウェア",t:"field",x:190,y:-55,z:-55,r:28,d:"パソコンやスマホで動くアプリやゲームを作る領域。",ex:"ゲーム、表計算ソフト、学習アプリ",fit:"作品を形にしたい人"},
+ sier:{l:"SIer（システム開発）",t:"field",x:135,y:125,z:80,r:28,d:"エスアイヤーと読みます。病院や役所、会社から注文を受けて、その仕事専用のシステムを作る領域。",ex:"病院の電子カルテ、銀行のATM、役所の手続き",fit:"人の話を聞いて解決したい人"},
+ net:{l:"通信・インフラ",t:"field",x:-135,y:125,z:-75,r:28,d:"ネットにつながる道と、データを置く場所を用意して守る領域。止まると社会が止まります。",ex:"スマホの電波、Wi-Fi、クラウド",fit:"縁の下で支えるのが好きな人"},
+ hard:{l:"ハードウェア",t:"field",x:-195,y:-55,z:55,r:28,d:"コンピュータやスマホ、ロボットなどの機械そのものを作る領域。",ex:"スマホ、ゲーム機、センサー",fit:"機械いじりが好きな人"},
+
+ pdm:{l:"企画・PdM",t:"job",x:-130,y:-285,z:115,r:19,d:"「だれの、どんな困りごとを解決するか」を決める役。プログラムを書かないことも多い仕事です。",ex:"新機能のアイデア出し、利用者へのインタビュー",fit:"人の気持ちを想像できる人"},
+ design:{l:"デザイナー",t:"job",x:135,y:-285,z:35,r:19,d:"画面の見た目と使いやすさを設計する役。",ex:"ボタンの位置、色、文字の大きさ",fit:"絵や配色が好きな人"},
+ fe:{l:"Webエンジニア",t:"job",x:310,y:-195,z:90,r:20,d:"Webサイトやアプリをプログラムで作る役。島根生まれの言語Rubyもここで活躍。",ex:"ログイン画面、買い物かご",fit:"作って動かすのが好きな人"},
+ ai:{l:"AI・データ",t:"job",x:395,y:-35,z:-95,r:21,d:"大量のデータから法則を見つけ、予測やおすすめを作る役。",ex:"おすすめ動画、画像から不良品を見つけるAI",fit:"数字やパズルが好きな人"},
+ game:{l:"ゲーム開発",t:"job",x:365,y:120,z:110,r:20,d:"企画、プログラム、絵、音をチームで合わせて1本のゲームにする役。",ex:"スマホゲーム、家庭用ゲーム",fit:"遊びを考えるのが好きな人"},
+ pm:{l:"プロジェクトマネージャー",t:"job",x:295,y:240,z:-45,r:19,d:"チームの予定とお金と品質を見て、完成まで導くリーダー役。",ex:"進み具合の確認、お客さんとの相談",fit:"部活や行事でまとめ役をする人"},
+ se:{l:"システムエンジニア",t:"job",x:155,y:275,z:140,r:20,d:"お客さんの話を聞き、どんなシステムにするか設計する役。",ex:"病院の予約システムの設計",fit:"話を整理するのが得意な人"},
+ qa:{l:"テスター・QA",t:"job",x:0,y:225,z:-120,r:18,d:"完成前にまちがいを見つけて、安心して使える品質にする役。",ex:"アプリを色々な操作で試す",fit:"細かい違いに気づく人"},
+ infra:{l:"インフラ・クラウド",t:"job",x:-160,y:265,z:-135,r:20,d:"サービスが24時間止まらないように、サーバーやネットワークを作って見守る役。",ex:"アクセスが集中しても落ちないサイト",fit:"安定して支えたい人"},
+ sec:{l:"セキュリティ",t:"job",x:-325,y:175,z:65,r:20,d:"攻撃や情報もれからシステムと人を守る役。",ex:"不正ログインの検知、弱点さがし",fit:"推理や謎解きが好きな人"},
+ emb:{l:"組込み・ロボット",t:"job",x:-385,y:-30,z:-85,r:20,d:"機械の中で動くプログラムを作る役。",ex:"炊飯器、自動車、工場や農業のロボット",fit:"ものづくりが好きな人"},
+ sales:{l:"営業・ITコンサル",t:"job",x:-315,y:-195,z:-45,r:19,d:"お客さんの悩みを聞き、ITでの解決方法を提案する役。文系出身の人も多く活躍しています。",ex:"お店にタブレット注文を提案する",fit:"話すのが好きな人"},
+
+ med:{l:"病院・福祉",t:"cust",x:-270,y:345,z:95,r:18,d:"電子カルテ、予約、見守りセンサーなどでITを使う「お客さん」。",ex:"オンライン診療、画像診断を助けるAI",fit:""},
+ agri:{l:"農業",t:"cust",x:-135,y:370,z:-60,r:18,d:"ドローンやロボット、センサーで、少ない人数でも作物を育てられるように。",ex:"農薬をまくドローン、収穫ロボット、水の自動管理",fit:""},
+ fact:{l:"工場",t:"cust",x:0,y:385,z:120,r:18,d:"ロボットやAIカメラで、作る速さと品質を上げています。",ex:"キズを見つけるAI検査、DX工場",fit:""},
+ shop:{l:"お店・サービス",t:"cust",x:135,y:370,z:-85,r:18,d:"レジ、注文、予約、ネット販売でITを使っています。",ex:"タブレット注文、キャッシュレス決済",fit:""},
+ gov:{l:"役所・学校",t:"cust",x:270,y:345,z:75,r:18,d:"手続きのオンライン化や、授業で使うタブレットの仕組み。",ex:"証明書のコンビニ発行、学習アプリ",fit:""}
+};
+const E=[
+ ["hub","web"],["hub","soft"],["hub","sier"],["hub","net"],["hub","hard"],
+ ["web","soft"],["soft","sier"],["sier","net"],["net","hard"],["hard","web"],
+ ["web","pdm"],["web","design"],["web","fe"],["pdm","design"],["design","fe"],
+ ["soft","fe"],["soft","ai"],["soft","game"],["ai","fe"],
+ ["sier","pm"],["sier","se"],["sier","qa"],["pm","se"],["se","qa"],["soft","qa"],
+ ["net","infra"],["net","sec"],["infra","sec"],["hard","emb"],["hard","sales"],["web","sales"],
+ ["sier","med"],["sier","agri"],["sier","fact"],["sier","shop"],["sier","gov"],
+ ["se","shop"],["se","gov"],["infra","med"],["net","agri"],["emb","agri"],["emb","fact"]
+];
+const TYPE={hub:"宇宙の中心コア",field:"業界の領域（3Dステーション）",job:"職種の惑星",cust:"ITを使う産業（衛星）"};
+
+const s3d=$("#space3d"),sctx=s3d.getContext("2d"),nebula=$("#spaceNebula");
+let SW=0,SH=0;
+function sizeSpace3D(){
+  const d=DPR();SW=innerWidth;SH=innerHeight;
+  s3d.width=Math.round(SW*d);s3d.height=Math.round(SH*d);
+  sctx.setTransform(d,0,0,d,0,0);
+}
+sizeSpace3D();addEventListener("resize",sizeSpace3D);
+
+/* 3D Camera State */
+const cam={
+  yaw:0.22,pitch:-0.16,
+  tyaw:0.22,tpitch:-0.16,
+  panX:0,panY:0,tpanX:0,tpanY:0,
+  zoom:1,tzoom:1,
+  vyaw:0,vpitch:0,vpanX:0,vpanY:0,
+  mode:"orbit",autoSpin:true
+};
+let sel="hub",filt="all",hoverId=null,spaceExplored=0;
+let projectedList=[]; // Latest screen-projected nodes for exact hit testing
+
+const nodeKeys=Object.keys(N);
+const nodePhase={};
+nodeKeys.forEach((id,i)=>{nodePhase[id]={ph:i*0.85,sp:0.65+(i%5)*0.14,amp:N[id].t==="hub"?4:10+(i%4)*3};});
+
+/* 3D Spherical Starfield (320 stars in 3D space!) */
+const stars3D=Array.from({length:320},(_,i)=>{
+  const th=Math.random()*Math.PI*2;
+  const ph=Math.acos(2*Math.random()-1);
+  const rad=780+Math.random()*950;
+  return{
+    x:rad*Math.sin(ph)*Math.cos(th),
+    y:rad*Math.sin(ph)*Math.sin(th),
+    z:rad*Math.cos(ph),
+    r:0.7+Math.random()*1.9,
+    ph:Math.random()*6.28,sp:1+Math.random()*2.5,
+    col:i%7===0?"#38eeff":i%13===0?"#ffd84a":"#e8f4ff"
+  };
+});
+const edgePulses=E.map(([a,b],i)=>({a,b,t:Math.random(),sp:.003+(i%4)*.0012}));
+let meteor=null;
+
+function baseScale(){
+  const padX=SW>860?340:50;
+  return Math.max(0.54,Math.min(1.15,Math.min((SW-padX)/920,(SH-190)/780)));
+}
+function project3D(wx,wy,wz){
+  const r=rot3D(wx,wy,wz,cam.yaw,cam.pitch);
+  const fov=980;
+  const zOff=r.z+1020;
+  if(zOff<120)return null;
+  const bs=baseScale()*cam.zoom;
+  const sc=(fov/zOff)*bs;
+  const cx=(SW>860?(SW-240)/2:SW/2)+cam.panX;
+  const cy=(SH/2+16)+cam.panY;
+  return{sx:cx+r.x*sc,sy:cy+r.y*sc,z:r.z,sc};
+}
+function nbrs(id){
+  const r=new Set([id]);
+  E.forEach(([a,b])=>{if(a===id)r.add(b);if(b===id)r.add(a);});
+  return r;
+}
+
+function pillRect(ctx,x,y,w,h,r){
+  const rr=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+rr,y);ctx.arcTo(x+w,y,x+w,y+h,rr);ctx.arcTo(x+w,y+h,x,y+h,rr);
+  ctx.arcTo(x,y+h,x,y,rr);ctx.arcTo(x,y,x+w,y,rr);ctx.closePath();
+}
+function drawSphere3D(ctx,x,y,r,colTop,colMid,colEdge,glowCol,isSel){
+  if(glowCol){
+    const aura=ctx.createRadialGradient(x,y,r*0.2,x,y,r*(isSel?2.7:2.1));
+    aura.addColorStop(0,glowCol);
+    aura.addColorStop(1,"rgba(2,10,31,0)");
+    ctx.fillStyle=aura;
+    ctx.beginPath();ctx.arc(x,y,r*(isSel?2.7:2.1),0,Math.PI*2);ctx.fill();
+  }
+  const g=ctx.createRadialGradient(x-r*0.34,y-r*0.36,r*0.08,x,y,r);
+  g.addColorStop(0,colTop);
+  g.addColorStop(0.55,colMid);
+  g.addColorStop(1,colEdge);
+  ctx.fillStyle=g;
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  // Crisp Fresnel Rim Light
+  ctx.strokeStyle=isSel?"#ffffff":"rgba(150,245,255,.78)";
+  ctx.lineWidth=isSel?2.4:1.35;
+  ctx.stroke();
+  // Bright Studio Specular Glint
+  ctx.fillStyle="rgba(255,255,255,.72)";
+  ctx.beginPath();ctx.ellipse(x-r*0.32,y-r*0.34,r*0.22,r*0.12,-0.6,0,Math.PI*2);ctx.fill();
+}
+
+function renderSpace3D(now){
+  const t=(now||0)*0.001;
+  const spVis=cur===1||(sc.scrollLeft>innerWidth*0.08&&sc.scrollLeft<innerWidth*1.92);
+  if(spVis){
+    // Smooth Camera Interpolation + Auto-Orbit + Inertia
+    if(ptrs.size===0){
+      if(cam.autoSpin&&!reduce&&cam.mode==="orbit"&&!hoverId){cam.tyaw+=0.0016;}
+      cam.tyaw+=cam.vyaw;cam.tpitch=Math.max(-1.05,Math.min(1.05,cam.tpitch+cam.vpitch));
+      cam.tpanX+=cam.vpanX;cam.tpanY+=cam.vpanY;
+      cam.vyaw*=0.91;cam.vpitch*=0.91;cam.vpanX*=0.9;cam.vpanY*=0.9;
+    }
+    cam.yaw+=(cam.tyaw-cam.yaw)*0.14;
+    cam.pitch+=(cam.tpitch-cam.pitch)*0.14;
+    cam.panX+=(cam.tpanX-cam.panX)*0.16;
+    cam.panY+=(cam.tpanY-cam.panY)*0.16;
+    cam.zoom+=(cam.tzoom-cam.zoom)*0.16;
+
+    $("#zpct").textContent=Math.round(cam.zoom*100)+"%";
+    if(nebula){
+      const nx=Math.max(-50,Math.min(50,-cam.yaw*28+cam.panX*0.05));
+      const ny=Math.max(-40,Math.min(40,cam.pitch*34+cam.panY*0.05));
+      nebula.style.transform=`translate3d(${nx.toFixed(1)}px,${ny.toFixed(1)}px,0) scale(${(1.08+Math.min(.18,cam.zoom*.04)).toFixed(3)})`;
+    }
+
+    sctx.clearRect(0,0,SW,SH);
+
+    /* 1. Render 3D Rotating Starfield */
+    for(let i=0;i<stars3D.length;i++){
+      const st=stars3D[i];
+      const r=rot3D(st.x,st.y,st.z,cam.yaw*0.55,cam.pitch*0.55);
+      const zOff=r.z+1300;
+      if(zOff<100)continue;
+      const sc=900/zOff;
+      const sx=SW/2+r.x*sc+cam.panX*0.2;
+      const sy=SH/2+r.y*sc+cam.panY*0.2;
+      if(sx<-10||sx>SW+10||sy<-10||sy>SH+10)continue;
+      const alpha=0.25+0.7*(0.5+0.5*Math.sin(t*st.sp+st.ph));
+      sctx.globalAlpha=alpha;sctx.fillStyle=st.col;
+      sctx.beginPath();sctx.arc(sx,sy,st.r*Math.min(1.4,sc),0,Math.PI*2);sctx.fill();
+    }
+    sctx.globalAlpha=1;
+
+    /* Occasional Shooting Star */
+    if(!reduce&&!meteor&&Math.random()<0.008){
+      meteor={x:Math.random()*SW*0.8,y:Math.random()*SH*0.35,vx:10+Math.random()*5,vy:3.5+Math.random()*3,life:1};
+    }
+    if(meteor){
+      const gr=sctx.createLinearGradient(meteor.x,meteor.y,meteor.x-meteor.vx*10,meteor.y-meteor.vy*10);
+      gr.addColorStop(0,`rgba(255,255,255,${meteor.life})`);
+      gr.addColorStop(0.4,`rgba(56,238,255,${meteor.life*0.65})`);
+      gr.addColorStop(1,"rgba(56,238,255,0)");
+      sctx.strokeStyle=gr;sctx.lineWidth=2.2;
+      sctx.beginPath();sctx.moveTo(meteor.x,meteor.y);sctx.lineTo(meteor.x-meteor.vx*10,meteor.y-meteor.vy*10);sctx.stroke();
+      meteor.x+=meteor.vx;meteor.y+=meteor.vy;meteor.life-=0.025;
+      if(meteor.life<=0)meteor=null;
+    }
+
+    /* 2. Draw 3D Tilted Galactic Orbital Rings around Core */
+    [[205,0.22,0,"rgba(56,238,255,.22)"],[385,-0.16,0.4,"rgba(71,141,255,.16)"],[510,0.08,1.1,"rgba(120,192,255,.1)"]].forEach(([rad,tilt,off,col])=>{
+      sctx.beginPath();
+      let started=false;
+      for(let i=0;i<=72;i++){
+        const a=(i/72)*Math.PI*2+t*0.08+off;
+        const rx=Math.cos(a)*rad,rz=Math.sin(a)*rad;
+        const ry=Math.sin(a)*rad*Math.sin(tilt);
+        const p=project3D(rx,ry,rz);
+        if(!p)continue;
+        if(!started){sctx.moveTo(p.sx,p.sy);started=true;}else sctx.lineTo(p.sx,p.sy);
+      }
+      sctx.strokeStyle=col;sctx.lineWidth=1.2;sctx.stroke();
+    });
+
+    /* 3. Compute Live Floating 3D Positions & Projections */
+    const posMap={};
+    const nb=sel?nbrs(sel):null;
+    nodeKeys.forEach(id=>{
+      const n=N[id],ph=nodePhase[id];
+      const wx=n.x+(reduce?0:Math.cos(t*ph.sp*0.7+ph.ph)*(ph.amp*0.5));
+      const wy=n.y+(reduce?0:Math.sin(t*ph.sp+ph.ph)*ph.amp);
+      const wz=n.z+(reduce?0:Math.sin(t*ph.sp*0.5+ph.ph)*(ph.amp*0.6));
+      const p=project3D(wx,wy,wz);
+      if(p){
+        const dim=(filt!=="all"&&n.t!==filt&&n.t!=="hub")||(nb&&!nb.has(id));
+        posMap[id]={id,n,wx,wy,wz,sx:p.sx,sy:p.sy,z:p.z,sc:p.sc,sr:Math.max(10,n.r*p.sc),dim};
+      }
+    });
+
+    /* 4. Draw 3D Curved Constellation Energy Filaments */
+    E.forEach(([a,b],idx)=>{
+      const pa=posMap[a],pb=posMap[b];
+      if(!pa||!pb)return;
+      const hot=sel&&(a===sel||b===sel);
+      const dim=!!sel&&!hot;
+      const mx=(pa.sx+pb.sx)/2,my=(pa.sy+pb.sy)/2-14*((pa.sc+pb.sc)/2);
+      sctx.beginPath();
+      sctx.moveTo(pa.sx,pa.sy);
+      sctx.quadraticCurveTo(mx,my,pb.sx,pb.sy);
+      if(hot){
+        sctx.strokeStyle="rgba(255,216,74,.88)";
+        sctx.lineWidth=2.6;
+        sctx.shadowColor="rgba(255,216,74,.7)";sctx.shadowBlur=12;
+      }else{
+        const depthAlpha=Math.max(0.08,Math.min(0.42,(1-(pa.z+pb.z)/1400)*0.36));
+        sctx.strokeStyle=`rgba(95,185,255,${dim?0.07:depthAlpha.toFixed(2)})`;
+        sctx.lineWidth=dim?1:1.4;
+        sctx.shadowBlur=0;
+      }
+      sctx.stroke();
+      sctx.shadowBlur=0;
+
+      /* Flowing Energy Orb along 3D Curve */
+      const ep=edgePulses[idx];
+      if(!reduce)ep.t=(ep.t+ep.sp)%1;
+      if(!dim||hot){
+        const u=ep.t,iu=1-u;
+        const ox=iu*iu*pa.sx+2*iu*u*mx+u*u*pb.sx;
+        const oy=iu*iu*pa.sy+2*iu*u*my+u*u*pb.sy;
+        sctx.fillStyle=hot?"#ffd84a":"#56f2ff";
+        sctx.beginPath();sctx.arc(ox,oy,hot?3.4:2.1,0,Math.PI*2);sctx.fill();
+      }
+    });
+
+    /* 5. Painter's Algorithm Depth-Sorted 3D Nodes + Crisp Glass Labels */
+    const sorted=Object.values(posMap).sort((a,b)=>b.z-a.z);
+    projectedList=[];
+
+    sorted.forEach(item=>{
+      const {id,n,sx,sy,sr,sc,dim}=item;
+      const isSel=id===sel,isHov=id===hoverId;
+      sctx.save();
+      sctx.globalAlpha=dim?0.2:1;
+
+      if(n.t==="hub"){
+        // Radiant 3D Core Star + 2 Tilted Gyro Rings
+        drawSphere3D(sctx,sx,sy,sr,isSel?"#fff7c2":"#d6fcff",isSel?"#ffd84a":"#2176ff",isSel?"#b87c00":"#072268",isSel?"rgba(255,216,74,.55)":"rgba(56,238,255,.52)",isSel);
+        [0.45,-0.55].forEach((tl,k)=>{
+          sctx.beginPath();
+          sctx.ellipse(sx,sy,sr*1.48,sr*0.52,tl+t*(k?-.4:.55),0,Math.PI*2);
+          sctx.strokeStyle=isSel?"rgba(255,230,120,.85)":"rgba(110,245,255,.72)";
+          sctx.lineWidth=1.6;sctx.stroke();
+        });
+      }else if(n.t==="field"){
+        // 3D Faceted Shaded Crystal Icosahedron Space Station
+        const aura=sctx.createRadialGradient(sx,sy,sr*0.2,sx,sy,sr*2.1);
+        aura.addColorStop(0,isSel?"rgba(255,216,74,.52)":"rgba(56,238,255,.36)");
+        aura.addColorStop(1,"rgba(2,10,31,0)");
+        sctx.fillStyle=aura;sctx.beginPath();sctx.arc(sx,sy,sr*2.1,0,Math.PI*2);sctx.fill();
+        drawLitPoly(sctx,ICO_V,ICO_F,sx,sy,sr*1.12,t*0.55+nodePhase[id].ph,t*0.35,isSel?[255,216,74]:[32,126,255],isSel?"#ffffff":"rgba(140,248,255,.9)",false);
+      }else if(n.t==="job"){
+        // Glossy 3D Lit Planet with Orbiting Micro-Moon
+        drawSphere3D(sctx,sx,sy,sr,isSel?"#fff7c2":"#a8f8ff",isSel?"#ffd84a":"#1d6bff",isSel?"#996600":"#082366",isSel?"rgba(255,216,74,.48)":"rgba(56,238,255,.3)",isSel);
+        if(!dim){
+          const ma=t*1.6+nodePhase[id].ph;
+          const mx=sx+Math.cos(ma)*(sr+7),my=sy+Math.sin(ma)*(sr*0.48+4);
+          sctx.fillStyle=isSel?"#fff":"#7ef7ff";
+          sctx.beginPath();sctx.arc(mx,my,2.3,0,Math.PI*2);sctx.fill();
+        }
+      }else{
+        // 3D Rotating Crystal Octahedron Industry Beacon
+        drawLitPoly(sctx,OCT_V,OCT_F,sx,sy,sr*1.2,t*0.8+nodePhase[id].ph,0.35,isSel?[255,216,74]:[16,185,155],isSel?"#ffffff":"rgba(155,255,230,.9)",false);
+      }
+
+      /* Hover / Selection Target Reticle */
+      if(isSel||isHov){
+        sctx.beginPath();
+        sctx.arc(sx,sy,sr+9,0,Math.PI*2);
+        sctx.strokeStyle=isSel?"#ffd84a":"rgba(255,255,255,.85)";
+        sctx.lineWidth=isSel?2:1.4;
+        sctx.setLineDash([6,5]);sctx.stroke();sctx.setLineDash([]);
+      }
+
+      /* Crystal-Clear Glass Pill Label (Zero Blur, Clickable!) */
+      const fSize=Math.round(Math.max(11,Math.min(17,(n.t==="hub"?16:13.5)*Math.pow(sc,0.55))));
+      sctx.font=`700 ${fSize}px "Zen Kaku Gothic New",sans-serif`;
+      const tw=sctx.measureText(n.l).width;
+      const pw=tw+16,ph=fSize+9;
+      const lx=sx-pw/2,ly=n.t==="hub"?sy-ph/2:sy+sr+8;
+
+      if(n.t!=="hub"){
+        sctx.fillStyle=isSel?"rgba(255,216,74,.96)":"rgba(3,14,42,.86)";
+        sctx.strokeStyle=isSel?"#fff5c4":isHov?"#38eeff":"rgba(120,192,255,.46)";
+        sctx.lineWidth=1.15;
+        pillRect(sctx,lx,ly,pw,ph,ph/2);
+        sctx.fill();sctx.stroke();
+      }
+      sctx.textAlign="center";sctx.textBaseline="middle";
+      sctx.fillStyle=(isSel&&n.t!=="hub")||(isSel&&n.t==="hub")?"#020a1f":"#ffffff";
+      if(n.t==="hub"){
+        sctx.font=`900 ${fSize+2}px "Zen Kaku Gothic New",sans-serif`;
+        sctx.fillText(n.l,sx,sy+1);
+      }else{
+        sctx.fillText(n.l,sx,ly+ph/2+0.5);
+      }
+      sctx.restore();
+
+      projectedList.push({id,sx,sy,sr:Math.max(24,sr+8),lx,ly,pw,ph});
+    });
+  }
+  requestAnimationFrame(renderSpace3D);
+}
+requestAnimationFrame(renderSpace3D);
+
+function hitTestSpace(clientX,clientY){
+  const r=s3d.getBoundingClientRect();
+  const x=clientX-r.left,y=clientY-r.top;
+  // Check front-most nodes first (reverse painter order)
+  for(let i=projectedList.length-1;i>=0;i--){
+    const p=projectedList[i];
+    const inCircle=Math.hypot(x-p.sx,y-p.sy)<=p.sr;
+    const inLabel=x>=p.lx-4&&x<=p.lx+p.pw+4&&y>=p.ly-4&&y<=p.ly+p.ph+4;
+    if(inCircle||inLabel)return p.id;
+  }
+  return null;
+}
+
+function openDetail(){$("#detail").classList.remove("closed");$("#reopenDetail").classList.remove("show");}
+function closeDetail(){$("#detail").classList.add("closed");$("#reopenDetail").classList.add("show");}
+$("#reopenDetail").addEventListener("click",()=>{sfx.tap();openDetail();});
+
+function select(id,focus){
+  sel=id;
+  const n=N[id];
+  if(n.t==="job")state.liked=n.l;
+  if(focus){
+    spaceExplored++;
+    if(spaceExplored>=2&&!state.badges.space){state.badges.space=true;renderResult();}
+    // Smoothly rotate & zoom 3D camera toward the selected star!
+    if(id==="hub"){
+      cam.tpanX=0;cam.tpanY=0;cam.tzoom=1.08;
+    }else{
+      const rawYaw=Math.atan2(-n.x,Math.max(120,Math.abs(n.z)+380))*0.65;
+      const diff=((rawYaw-cam.tyaw+Math.PI*3)%(Math.PI*2))-Math.PI;
+      cam.tyaw+=diff;
+      cam.tpitch=Math.max(-0.55,Math.min(0.55,n.y/620));
+      cam.tzoom=Math.max(cam.tzoom,1.26);
+      // Compute projected offset at target orientation to gently center the planet
+      const rr=rot3D(n.x,n.y,n.z,cam.tyaw,cam.tpitch);
+      const sc=(980/(rr.z+1020))*baseScale()*cam.tzoom;
+      cam.tpanX=Math.max(-SW*0.32,Math.min(SW*0.32,-rr.x*sc*0.55));
+      cam.tpanY=Math.max(-SH*0.28,Math.min(SH*0.28,-rr.y*sc*0.55));
+    }
+    cam.vyaw=0;cam.vpitch=0;cam.vpanX=0;cam.vpanY=0;
+    openDetail();
+  }
+  const d=$("#detail");
+  const head=h("div",{class:"detail-head"},
+    h("span",{class:"tag",text:TYPE[n.t]}),
+    h("button",{class:"close-detail","aria-label":"説明をとじる",text:"×"})
+  );
+  head.querySelector("button").addEventListener("click",()=>{sfx.tap();closeDetail();});
+  const dl=h("dl");
+  dl.append(h("dt",{text:"身近な例"}),h("dd",{text:n.ex}));
+  if(n.fit)dl.append(h("dt",{text:"向いていそうな人"}),h("dd",{text:n.fit}));
+  dl.append(h("dt",{text:"つながっている星（タップで3Dワープ）"}));
+  const lk=h("dd",{class:"links"});
+  [...nbrs(id)].filter(x=>x!==id).forEach(x=>{
+    const b=h("button",{text:N[x].l});
+    b.addEventListener("click",()=>{sfx.tap();select(x,true);});
+    lk.append(b);
+  });
+  dl.append(lk);
+  d.replaceChildren(head,h("h3",{text:n.l}),h("p",{text:n.d,style:"font-size:14px;margin-top:6px;color:#e6f2ff"}),dl);
+  if(focus){d.classList.remove("flash");void d.offsetWidth;d.classList.add("flash");}
+  renderResult();
+}
+
+[["all","ぜんぶ"],["field","業界の領域"],["job","職種"],["cust","ITを使う産業"]].forEach(([k,l])=>{
+  const b=h("button",{class:"chip","aria-pressed":k==="all"?"true":"false",text:l});
+  b.addEventListener("click",()=>{
+    sfx.tap();filt=k;
+    [...$("#filters").children].forEach(c=>c.setAttribute("aria-pressed",String(c===b)));
+    if(k!=="all")sel=null;
+  });
+  $("#filters").append(b);
+});
+
+/* Mode & Camera Buttons */
+$("#modeOrbit").addEventListener("click",()=>{
+  sfx.tap();cam.mode="orbit";
+  $("#modeOrbit").setAttribute("aria-pressed","true");$("#modePan").setAttribute("aria-pressed","false");
+});
+$("#modePan").addEventListener("click",()=>{
+  sfx.tap();cam.mode="pan";
+  $("#modeOrbit").setAttribute("aria-pressed","false");$("#modePan").setAttribute("aria-pressed","true");
+});
+$("#autoSpin").addEventListener("click",()=>{
+  sfx.tap();cam.autoSpin=!cam.autoSpin;
+  $("#autoSpin").setAttribute("aria-pressed",String(cam.autoSpin));
+});
+$("#zin").addEventListener("click",()=>{sfx.tap();cam.tzoom=Math.min(3.4,cam.tzoom*1.32);});
+$("#zout").addEventListener("click",()=>{sfx.tap();cam.tzoom=Math.max(0.55,cam.tzoom/1.32);});
+$("#zreset").addEventListener("click",()=>{
+  sfx.tap();sel=null;cam.tyaw=0.22;cam.tpitch=-0.16;cam.tpanX=0;cam.tpanY=0;cam.tzoom=1;
+});
+
+/* Multi-Touch 3D Orbit / Pan / 2-Finger Pinch-Zoom + Exact Tap Hit-Test */
+const ptrs=new Map();
+let moved=false,travel=0,downHit=null,lastTap=0;
+s3d.addEventListener("pointerdown",e=>{
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  cam.vyaw=0;cam.vpitch=0;cam.vpanX=0;cam.vpanY=0;
+  if(ptrs.size===1){
+    moved=false;travel=0;
+    downHit=hitTestSpace(e.clientX,e.clientY);
+    const now=Date.now();
+    if(now-lastTap<290&&!downHit){cam.tzoom=Math.min(3.4,cam.tzoom*1.4);}
+    lastTap=now;
+  }else{
+    downHit=null;
+  }
+});
+addEventListener("pointermove",e=>{
+  if(ptrs.size===0&&cur===1){
+    const hit=hitTestSpace(e.clientX,e.clientY);
+    hoverId=hit;
+    s3d.style.cursor=hit?"pointer":"grab";
+    return;
+  }
+  const p=ptrs.get(e.pointerId);if(!p)return;
+  if(ptrs.size===1){
+    const dx=e.clientX-p.x,dy=e.clientY-p.y;
+    travel+=Math.abs(dx)+Math.abs(dy);
+    if(travel>10){
+      moved=true;
+      const panNow=cam.mode==="pan"||e.shiftKey||e.buttons===2;
+      if(panNow){
+        cam.tpanX+=dx;cam.tpanY+=dy;
+        cam.vpanX=dx*0.55;cam.vpanY=dy*0.55;
+      }else{
+        cam.tyaw+=dx*0.0062;
+        cam.tpitch=Math.max(-1.05,Math.min(1.05,cam.tpitch+dy*0.0052));
+        cam.vyaw=dx*0.0038;cam.vpitch=dy*0.0032;
+      }
+    }
+  }else if(ptrs.size===2){
+    const o=[...ptrs.entries()].find(([id])=>id!==e.pointerId)[1];
+    const oldMidX=(p.x+o.x)/2,oldMidY=(p.y+o.y)/2;
+    const newMidX=(e.clientX+o.x)/2,newMidY=(e.clientY+o.y)/2;
+    const d1=Math.hypot(p.x-o.x,p.y-o.y),d2=Math.hypot(e.clientX-o.x,e.clientY-o.y);
+    moved=true;
+    cam.tpanX+=(newMidX-oldMidX);
+    cam.tpanY+=(newMidY-oldMidY);
+    if(d1>8)cam.tzoom=Math.max(0.55,Math.min(3.4,cam.tzoom*(d2/d1)));
+  }
+  p.x=e.clientX;p.y=e.clientY;
+});
+addEventListener("pointerup",e=>{
+  if(!ptrs.has(e.pointerId))return;
+  const wasSingle=ptrs.size===1;
+  ptrs.delete(e.pointerId);
+  if(wasSingle&&!moved){
+    const hit=downHit||hitTestSpace(e.clientX,e.clientY);
+    downHit=null;
+    if(hit){sfx.tap();select(hit,true);}
+  }
+});
+addEventListener("pointercancel",e=>{ptrs.delete(e.pointerId);downHit=null;});
+s3d.addEventListener("contextmenu",e=>e.preventDefault());
+s3d.addEventListener("wheel",e=>{
+  e.preventDefault();e.stopPropagation();
+  const f=e.deltaY<0?1.13:1/1.13;
+  cam.tzoom=Math.max(0.55,Math.min(3.4,cam.tzoom*f));
+},{passive:false});
+select("hub",false);
+
+/* =====================================================================
+   02 & 06 ORDERING GAMES
+   ===================================================================== */
+function orderGame(pool,slots,msg,re,items,shuf,key,doneText,onStep){
+  let next=0;
+  function build(){
+    next=0;pool.replaceChildren();slots.replaceChildren();msg.textContent="";
+    if(onStep)onStep(0);
+    shuf.forEach(i=>{
+      const [t,sub]=items[i];
+      const b=h("button",{class:"blk"},h("span",{},h("span",{text:t}),h("small",{text:sub})));
+      b.addEventListener("click",()=>{
+        if(i===next){
+          next++;b.remove();
+          slots.append(h("div",{class:"blk"},h("b",{text:String(next)}),h("span",{},h("span",{text:t}),h("small",{text:sub}))));
+          if(onStep)onStep(next);
+          if(next===items.length){msg.textContent=doneText;addScore(key,1);}
+          else{msg.textContent="いいね！ 次はどれかな？";sfx.tap();}
+        }else{
+          b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");
+          msg.textContent="それはまだ早いよ。その前にやることは？";
+          sfx.ng();
+        }
+      });
+      pool.append(b);
+    });
+  }
+  re.addEventListener("click",()=>{sfx.tap();build();});
+  build();
+}
+const pipeSteps=[...document.querySelectorAll("#pipeViz .pipe-step")];
+orderGame($("#pool1"),$("#slots1"),$("#msg1"),$("#re1"),[
+ ["企画・要件定義","だれが何に困っているかを聞いて、作るものを決める"],
+ ["設計","画面と中身のしくみを図にする"],
+ ["開発（プログラミング）","設計どおりに動くものを作る"],
+ ["テスト","まちがいがないか、いろいろな操作で試す"],
+ ["リリース・運用","公開して、使われ方を見ながら直し続ける"]
+],[2,4,0,3,1],"flow","正解！ 5つの工程のうち、プログラムを書くのは1つだけです。",
+  n=>pipeSteps.forEach((el,idx)=>el.classList.toggle("lit",idx<n))
+);
+orderGame($("#pool2"),$("#slots2"),$("#msg2"),$("#re2"),[
+ ["並んでいる人数を数える","入力"],
+ ["人数 × 2分 で待ち時間を計算する","計算"],
+ ["もし待ち時間が30分をこえたら","条件分岐"],
+ ["「整理券を配ります」と表示する","条件に合うとき"],
+ ["そうでなければ「待ち時間○分」と表示する","条件に合わないとき"]
+],[3,1,4,0,2],"code","正解！ これが情報Ⅰで習う「順次・分岐」です。下で動かしてみよう。");
+
+const ppl=$("#people");
+const runIt=()=>{
+  const n=+ppl.value,w=n*2,over=w>30;
+  $("#pn").textContent=n;
+  const out=$("#out");
+  out.textContent=over?"整理券を配ります（"+w+"分待ち）":"待ち時間 "+w+"分";
+  out.classList.toggle("ticket-mode",over);
+  const qv=$("#queueViz");qv.replaceChildren();
+  for(let i=0;i<n;i++)qv.append(h("span",{class:over?"q-person over":"q-person"}));
+};
+ppl.addEventListener("input",runIt);runIt();
+
+/* =====================================================================
+   03 3D HOLOGRAPHIC SMART-CITY TABLE
+   ===================================================================== */
+const hex=(r)=>{let p=[];for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/6;p.push((r*Math.cos(a)).toFixed(1)+","+(r*Math.sin(a)).toFixed(1));}return p.join(" ");};
+const SPOTS=[
+ {k:"病",l:"病院",x:150,y:115,img:"assets/industry-medical.jpg",alt:"AI画像診断のホログラムで医師をサポートする医療DX",
+  q:"レントゲンやCTの画像を見て、医師を手伝うAIがある。本当？",
+  o:["本当。病気が疑われる場所に印をつけて知らせる","うそ。画像はAIには読めない"],a:0,
+  e:"AIが見落としを減らす手伝いをします。最後に判断するのは医師です。",j:"AI・データ / システムエンジニア"},
+ {k:"農",l:"田んぼ・畑",x:650,y:115,img:"assets/industry-agri.jpg",alt:"ドローンと自動収穫ロボットが活躍するスマート農業",
+  q:"農薬や肥料をまく仕事で、いま広がっている道具は？",
+  o:["気球","ドローン"],a:1,
+  e:"ドローンなら短時間で広い田畑にまけます。島根県内の高校でも、ドローンを使うスマート農業を学ぶ授業があります。",j:"組込み・ロボット",toRobot:true},
+ {k:"工",l:"工場",x:130,y:355,img:"assets/industry-factory.jpg",alt:"AIカメラとロボットアームが稼働するDX工場",
+  q:"製品のキズを見つける検査。島根県内の工場でも導入されたのは？",
+  o:["AIカメラによる画像検査","検査専用の犬"],a:0,
+  e:"人の目で見ていた検査をAIカメラが手伝い、品質と作る速さを上げています。",j:"AI・データ / 組込み・ロボット"},
+ {k:"店",l:"お店",x:670,y:355,img:"assets/hero-future-lab.jpg",alt:"デジタル技術でお店やサービスを支えるIT開発",
+  q:"飲食店がタブレット注文を入れると、何が起きる？",
+  o:["料理が自動で出てくる","聞きまちがいが減り、店員は接客に集中できる"],a:1,
+  e:"注文を取る時間が減り、少ない人数でもお店を回せます。売れ行きのデータも残ります。",j:"Webエンジニア / 営業・ITコンサル"},
+ {k:"建",l:"建設現場",x:400,y:405,img:"assets/industry-factory.jpg",alt:"デジタル化と自動化が進む現場テクノロジー",
+  q:"解体工事で「どの重機を使うか」を選ぶ仕事を、デジタルで効率化した会社が島根にある。本当？",
+  o:["本当","うそ"],a:0,
+  e:"ベテランの経験に頼っていた判断を、デジタルの力でだれでもできるようにした例です。",j:"システムエンジニア"}
+];
+const town=$("#town"),C={x:400,y:215};const answered={};
+const tDefs=s("defs");
+const rg=s("linearGradient",{id:"radarGrad",x1:"0%",y1:"0%",x2:"100%",y2:"0%"});
+rg.append(s("stop",{offset:"0%","stop-color":"rgba(56,238,255,.34)"}),s("stop",{offset:"100%","stop-color":"rgba(56,238,255,0)"}));
+const cg=s("radialGradient",{id:"townCoreG",cx:"35%",cy:"32%",r:"70%"});
+cg.append(s("stop",{offset:"0%","stop-color":"#7ef7ff"}),s("stop",{offset:"55%","stop-color":"#1a66ff"}),s("stop",{offset:"100%","stop-color":"#082266"}));
+tDefs.append(rg,cg);town.append(tDefs);
+[110,195,270].forEach(r=>town.append(s("circle",{cx:C.x,cy:C.y,r,fill:"none",stroke:"rgba(56,238,255,.16)","stroke-dasharray":"4 8"})));
+town.append(s("path",{class:"radar-sweep",d:`M${C.x} ${C.y} L${C.x+265} ${C.y-92} A280 280 0 0 1 ${C.x+265} ${C.y+92} Z`,fill:"url(#radarGrad)"}));
+SPOTS.forEach(sp=>town.append(s("line",{class:"road",x1:C.x,y1:C.y,x2:sp.x,y2:sp.y})));
+[[0,1],[0,2],[1,3],[2,4],[3,4]].forEach(([a,b])=>town.append(s("line",{class:"road",x1:SPOTS[a].x,y1:SPOTS[a].y,x2:SPOTS[b].x,y2:SPOTS[b].y,style:"opacity:.45"})));
+const core=s("g",{class:"core"});
+core.append(s("ellipse",{cx:C.x,cy:C.y+22,rx:52,ry:20,fill:"rgba(0,0,0,.45)"}),s("circle",{cx:C.x,cy:C.y,r:52}),s("text",{x:C.x,y:C.y-2},"ITの"),s("text",{x:C.x,y:C.y+20},"会社"));
+town.append(core);
+SPOTS.forEach((sp,i)=>{
+  const g=s("g",{class:"spot",transform:`translate(${sp.x} ${sp.y})`,"aria-label":sp.l+"のクイズ"});
+  // 3D Extruded Pedestal Base + Raised Hex Top
+  g.append(
+    s("ellipse",{cy:22,rx:44,ry:16,fill:"rgba(0,0,0,.48)"}),
+    s("polygon",{class:"pillar",points:hex(45),transform:"translate(0 12)"}),
+    s("polygon",{class:"top",points:hex(45)}),
+    s("text",{class:"k",y:11},sp.k),
+    s("text",{class:"l",y:-54},sp.l)
+  );
+  clickable(g,()=>{sfx.tap();quiz(i);});
+  town.append(g);sp.g=g;
+});
+function quiz(i){
+  const sp=SPOTS[i],q=$("#quiz");
+  SPOTS.forEach(x=>x.g.classList.toggle("sel",x===sp));
+  const n=Object.keys(answered).length;
+  const banner=h("div",{class:"scene-banner"},
+    h("img",{src:sp.img,alt:sp.alt}),
+    h("div",{class:"scene-badge"},h("span",{class:"tag",text:sp.l+" ／ "+n+" / 5 回答ずみ"}))
+  );
+  const box=h("div",{class:"opts"}),ex=h("div");
+  const show=()=>{
+    [...box.children].forEach((b,k)=>{b.disabled=true;b.classList.add(k===sp.a?"ok":"ng");});
+    const extra=sp.toRobot?h("button",{class:"btn yel",style:"margin-top:10px",text:"次へ：3D収穫ロボットをプログラミングする →"}):null;
+    if(extra)extra.addEventListener("click",()=>{sfx.tap();go(4);});
+    ex.replaceChildren(
+      h("p",{class:"msg",text:answered[i]?"正解！":"ざんねん！"}),
+      h("p",{text:sp.e,style:"font-size:14px;color:var(--ink-soft)"}),
+      h("p",{class:"src",text:"かかわる仕事："+sp.j,style:"margin-top:6px"}),
+      extra
+    );
+  };
+  sp.o.forEach((t,k)=>{
+    const b=h("button",{class:"opt",text:t});
+    b.addEventListener("click",()=>{
+      if(i in answered)return;
+      answered[i]=k===sp.a;
+      sp.g.classList.add("done");
+      if(answered[i])addScore("town",Object.values(answered).filter(Boolean).length);
+      else sfx.ng();
+      show();
+    });
+    box.append(b);
+  });
+  q.replaceChildren(banner,h("h3",{text:sp.q,style:"font-size:18px"}),box,ex);
+  if(i in answered)show();
+}
+quiz(0);
+
+/* =====================================================================
+   04 3D DIORAMA SMART FARM + SCRATCH ROBOT HARVEST GAME
+   ===================================================================== */
+const CROP_SVGS={
+  tomato:`<svg class="crop-svg" viewBox="0 0 64 64" aria-label="トマト"><defs><radialGradient id="tomG" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ff8585"/><stop offset="50%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></radialGradient></defs><ellipse cx="32" cy="39" rx="20" ry="18" fill="url(#tomG)"/><ellipse cx="24" cy="31" rx="5.5" ry="7.5" fill="rgba(255,255,255,.42)" transform="rotate(-22 24 31)"/><path d="M32 23 C28 12,17 14,15 19 C23 20,26 23,32 24 C38 23,41 20,49 19 C47 14,36 12,32 23 Z" fill="#22c55e"/><path d="M32 23 L32 10" stroke="#16a34a" stroke-width="3.8" stroke-linecap="round"/></svg>`,
+  corn:`<svg class="crop-svg" viewBox="0 0 64 64" aria-label="トウモロコシ"><defs><linearGradient id="crnG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#facc15"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><ellipse cx="32" cy="30" rx="13" ry="20" fill="url(#crnG)"/><path d="M24 20h16M22 28h20M22 36h20M25 44h14" stroke="rgba(146,64,14,.5)" stroke-width="2"/><path d="M32 55 C18 49,13 34,20 26 C22 36,26 44,32 50 C38 44,42 36,44 26 C51 34,46 49,32 55 Z" fill="#22c55e"/></svg>`,
+  rice:`<svg class="crop-svg" viewBox="0 0 64 64" aria-label="イネ"><path d="M32 55 Q30 34 42 13" fill="none" stroke="#eab308" stroke-width="3.8" stroke-linecap="round"/><path d="M32 55 Q24 36 18 19" fill="none" stroke="#ca8a04" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="42" cy="18" rx="5.5" ry="3.2" transform="rotate(-35 42 18)" fill="#fef08a"/><ellipse cx="38" cy="26" rx="5.5" ry="3.2" transform="rotate(-25 38 26)" fill="#facc15"/><ellipse cx="22" cy="24" rx="5.5" ry="3.2" transform="rotate(30 22 24)" fill="#fef08a"/><ellipse cx="26" cy="33" rx="5.5" ry="3.2" transform="rotate(20 26 33)" fill="#facc15"/></svg>`
+};
+const ROCK_SVG=`<svg width="100%" height="100%" viewBox="0 0 64 64" aria-label="岩"><polygon points="9,49 16,21 34,12 53,24 57,49 42,56 19,56" fill="#334155" stroke="#94a3b8" stroke-width="2"/><polygon points="16,21 34,12 39,34 21,39" fill="#64748b"/><polygon points="34,12 53,24 39,34" fill="#94a3b8"/></svg>`;
+
+const STAGES=[
+  {
+    name:"STAGE 1: まっすぐ収穫",
+    desc:"まずは基本！ まっすぐ進んで3つのトマトを収穫しよう。",
+    start:{x:0,y:2,dir:0},
+    crops:[{x:1,y:2,k:"tomato"},{x:2,y:2,k:"tomato"},{x:3,y:2,k:"tomato"}],
+    rocks:[],
+    hint:"「くりかえす(3回)」の中に「1マスすすむ」と「作物をしゅうかく」を入れるとスッキリ！ そのまま並べて作ってもOK！",
+    starter:[{type:"move"},{type:"harvest"}]
+  },
+  {
+    name:"STAGE 2: L字の畑",
+    desc:"上に2マス収穫してから、右にまわって2マス収穫しよう！",
+    start:{x:1,y:3,dir:3},
+    crops:[{x:1,y:2,k:"corn"},{x:1,y:1,k:"corn"},{x:2,y:1,k:"tomato"},{x:3,y:1,k:"tomato"}],
+    rocks:[{x:2,y:3},{x:3,y:3},{x:3,y:2}],
+    hint:"「くりかえす(2回){すすむ, しゅうかく}」→「右に90°まわる」→「くりかえす(2回){すすむ, しゅうかく}」で完璧！",
+    starter:[]
+  },
+  {
+    name:"STAGE 3: 岩をよけて全収穫",
+    desc:"チャレンジ！ 岩をよけながら5つ全部の作物を収穫しよう。",
+    start:{x:0,y:3,dir:0},
+    crops:[{x:1,y:3,k:"rice"},{x:1,y:1,k:"tomato"},{x:2,y:1,k:"corn"},{x:3,y:1,k:"tomato"},{x:3,y:3,k:"rice"}],
+    rocks:[{x:2,y:3},{x:2,y:2}],
+    hint:"1マスすすむ→しゅうかく→左にまわる→2回すすむ→しゅうかく→右にまわる→2回(すすむ+しゅうかく)→右にまわる→2回すすむ→しゅうかく！",
+    starter:[]
+  }
+];
+
+let curStage=0,prog=[],activeTarget="main",botRunning=false,runToken=0,speedMult=1,topView=false;
+const clearedStages=new Set();
+let botState={x:0,y:2,dir:0,harvested:new Set()};
+let uidSeq=1;
+const mkBlock=(type)=>type==="repeat"?{id:uidSeq++,type:"repeat",times:3,body:[]}:{id:uidSeq++,type};
+const BLOCK_META={
+  move:{label:"1マス すすむ",cls:"c-motion"},
+  right:{label:"右に 90° まわる",cls:"c-motion"},
+  left:{label:"左に 90° まわる",cls:"c-motion"},
+  harvest:{label:"作物を しゅうかく",cls:"c-action"},
+  repeat:{label:"くりかえす",cls:"c-ctrl"}
+};
+
+$("#camToggle").addEventListener("click",()=>{
+  topView=!topView;sfx.tap();
+  $("#arenaWrap").classList.toggle("top-view",topView);
+  $("#camToggle").textContent=topView?"真上視点":"3D視点";
+});
+
+function renderStageTabs(){
+  const box=$("#stageTabs");box.replaceChildren();
+  STAGES.forEach((st,i)=>{
+    const b=h("button",{
+      class:"stage-tab"+(clearedStages.has(i)?" cleared":""),
+      role:"tab","aria-selected":String(i===curStage)
+    },h("span",{class:"chk",text:"✓"}),h("span",{text:st.name}));
+    b.addEventListener("click",()=>{if(botRunning)stopProg();sfx.tap();loadStage(i);});
+    box.append(b);
+  });
+}
+
+function loadStage(idx){
+  curStage=idx;
+  const st=STAGES[idx];
+  prog=st.starter.map(x=>mkBlock(x.type));
+  activeTarget="main";
+  $("#stageDesc").textContent=st.desc;
+  $("#progMsg").textContent=idx===0?"お試しブロックが入っています！ まず「じっこう」を押してみよう！":"左のブロックをタップして組み立てよう！";
+  $("#clearBanner").classList.remove("show");
+  resetBotState();renderStageTabs();renderScript();
+}
+
+function resetBotState(){
+  const st=STAGES[curStage];
+  botState={x:st.start.x,y:st.start.y,dir:st.start.dir,harvested:new Set()};
+  $("#botStatus").textContent="READY";
+  $("#harvCount").textContent="0";
+  $("#harvTotal").textContent=String(st.crops.length);
+  $("#agriBot").classList.remove("win","bump","harvesting");
+  setBotEyes("normal");renderArena();updateBotPos();
+}
+
+function setBotEyes(mode){
+  const g=$("#botEyes");
+  if(mode==="happy"){
+    g.innerHTML=`<path d="M47 35 Q50 29 53 35" fill="none" stroke="#ffd84a" stroke-width="2.8" stroke-linecap="round"/><path d="M47 51 Q50 45 53 51" fill="none" stroke="#ffd84a" stroke-width="2.8" stroke-linecap="round"/>`;
+  }else if(mode==="oops"){
+    g.innerHTML=`<path d="M47 29l6 6M53 29l-6 6M47 45l6 6M53 45l-6 6" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round"/>`;
+  }else{
+    g.innerHTML=`<circle cx="50" cy="32" r="3.8" fill="#38eeff"/><circle cx="50" cy="48" r="3.8" fill="#38eeff"/>`;
+  }
+}
+
+function renderArena(){
+  const grid=$("#arenaGrid"),st=STAGES[curStage];
+  grid.replaceChildren();
+  for(let y=0;y<5;y++){
+    for(let x=0;x<5;x++){
+      const key=`${x},${y}`;
+      const isStart=(x===st.start.x&&y===st.start.y);
+      const isRock=st.rocks.some(r=>r.x===x&&r.y===y);
+      const crop=st.crops.find(c=>c.x===x&&c.y===y);
+      const cell=h("div",{class:"cell"+(isStart?" start-cell":"")+(isRock?" rock-cell":"")});
+      cell.dataset.xy=key;
+      if(isRock){
+        const pr=h("div",{class:"prop-3d"});pr.innerHTML=ROCK_SVG;cell.append(pr);
+      }else if(crop){
+        const pr=h("div",{class:"prop-3d"+(botState.harvested.has(key)?" taken":"")});
+        pr.innerHTML=CROP_SVGS[crop.k];cell.append(pr);
+      }
+      grid.append(cell);
+    }
+  }
+}
+
+function updateBotPos(){
+  const bot=$("#agriBot"),inn=$("#agriBotInner");
+  bot.style.left=(botState.x*20)+"%";
+  bot.style.top=(botState.y*20)+"%";
+  inn.style.transform=`translateZ(18px) rotate(${botState.dir*90}deg)`;
+}
+
+function renderScript(activeId=null,loopInfo=""){
+  const stack=$("#scriptStack");stack.replaceChildren();
+  $("#mainTarget").classList.toggle("active-target",activeTarget==="main");
+  $("#mainTarget").textContent=activeTarget==="main"?"＋ メインの最後につなげる（選択中）":"＋ メインの最後につなげる";
+
+  function makeSingleBlock(blk,list,idx){
+    const meta=BLOCK_META[blk.type];
+    const el=h("div",{class:`sblock ${meta.cls} placed-block`+(activeId===blk.id?" running":"")});
+    const lbl=h("span",{class:"blk-label",text:meta.label});
+    const ctrls=h("span",{class:"blk-ctrls"});
+    const up=h("button",{class:"blk-mini","aria-label":"上へ移動",text:"↑"});
+    const dn=h("button",{class:"blk-mini","aria-label":"下へ移動",text:"↓"});
+    const rm=h("button",{class:"blk-mini","aria-label":"削除",text:"×"});
+    up.addEventListener("click",e=>{e.stopPropagation();if(idx>0){[list[idx-1],list[idx]]=[list[idx],list[idx-1]];sfx.tap();renderScript();}});
+    dn.addEventListener("click",e=>{e.stopPropagation();if(idx<list.length-1){[list[idx+1],list[idx]]=[list[idx],list[idx+1]];sfx.tap();renderScript();}});
+    rm.addEventListener("click",e=>{e.stopPropagation();list.splice(idx,1);sfx.tap();renderScript();});
+    ctrls.append(up,dn,rm);el.append(lbl,ctrls);return el;
+  }
+
+  prog.forEach((blk,idx)=>{
+    if(blk.type!=="repeat"){stack.append(makeSingleBlock(blk,prog,idx));}
+    else{
+      const wrap=h("div",{class:"c-loop-wrap"});
+      const head=h("div",{class:"sblock c-ctrl placed-block c-loop-head no-tab"+(activeId===blk.id?" running":"")});
+      const pill=h("span",{class:"rep-pill"});
+      const minus=h("button",{class:"rep-btn","aria-label":"回数を減らす",text:"−"});
+      const val=h("span",{class:"rep-val",text:String(blk.times)});
+      const plus=h("button",{class:"rep-btn","aria-label":"回数を増やす",text:"＋"});
+      minus.addEventListener("click",e=>{e.stopPropagation();blk.times=Math.max(2,blk.times-1);sfx.tap();renderScript();});
+      plus.addEventListener("click",e=>{e.stopPropagation();blk.times=Math.min(6,blk.times+1);sfx.tap();renderScript();});
+      pill.append(minus,val,plus);
+      const lbl=h("span",{class:"blk-label"},h("span",{text:"くりかえす"}),pill,h("span",{text:"回"+(activeId===blk.id&&loopInfo?" ("+loopInfo+")":"")}));
+      const ctrls=h("span",{class:"blk-ctrls"});
+      const up=h("button",{class:"blk-mini","aria-label":"上へ移動",text:"↑"});
+      const dn=h("button",{class:"blk-mini","aria-label":"下へ移動",text:"↓"});
+      const rm=h("button",{class:"blk-mini","aria-label":"削除",text:"×"});
+      up.addEventListener("click",e=>{e.stopPropagation();if(idx>0){[prog[idx-1],prog[idx]]=[prog[idx],prog[idx-1]];sfx.tap();renderScript();}});
+      dn.addEventListener("click",e=>{e.stopPropagation();if(idx<prog.length-1){[prog[idx+1],prog[idx]]=[prog[idx],prog[idx+1]];sfx.tap();renderScript();}});
+      rm.addEventListener("click",e=>{e.stopPropagation();if(activeTarget===blk.id)activeTarget="main";prog.splice(idx,1);sfx.tap();renderScript();});
+      ctrls.append(up,dn,rm);head.append(lbl,ctrls);
+
+      const body=h("div",{class:"c-loop-body"+(activeTarget===blk.id?" active-target":"")});
+      body.addEventListener("click",e=>{if(e.target.closest("button"))return;activeTarget=blk.id;sfx.tap();renderScript();});
+      if(!blk.body.length){
+        body.append(h("div",{style:"font-size:11.5px;color:var(--mute);padding:4px 6px",text:activeTarget===blk.id?"← 左のブロックをタップして中に入れよう（選択中）":"タップしてループの中を選択"}));
+      }else{
+        blk.body.forEach((child,ci)=>body.append(makeSingleBlock(child,blk.body,ci)));
+      }
+      wrap.append(head,body,h("div",{class:"c-loop-foot"}));
+      stack.append(wrap);
+    }
+  });
+}
+
+$("#mainTarget").addEventListener("click",()=>{activeTarget="main";sfx.tap();renderScript();});
+document.querySelectorAll("[data-add]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    if(botRunning)return;
+    const type=btn.dataset.add;
+    const totalCount=prog.reduce((a,b)=>a+1+(b.body?b.body.length:0),0);
+    if(totalCount>=18){$("#progMsg").textContent="ブロックは18個まで！ 「くりかえす」を使うと短くできるよ。";sfx.ng();return;}
+    const nb=mkBlock(type);
+    if(type==="repeat"){
+      prog.push(nb);activeTarget=nb.id;
+      $("#progMsg").textContent="「くりかえす」を追加！ そのまま左のブロックを押すと中に入ります。";
+    }else if(activeTarget!=="main"){
+      const loop=prog.find(b=>b.id===activeTarget);
+      if(loop)loop.body.push(nb);else{activeTarget="main";prog.push(nb);}
+    }else prog.push(nb);
+    sfx.tap();renderScript();
+  });
+});
+
+function stopProg(){runToken++;botRunning=false;$("#runProg").disabled=false;renderScript();}
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms/speedMult));
+function spawnPop(x,y,txt){
+  const el=h("div",{class:"float-pop",text:txt});
+  el.style.left=(x*20+10)+"%";el.style.top=(y*20+5)+"%";
+  $("#botLayer").append(el);setTimeout(()=>el.remove(),920);
+}
+
+async function runProgram(){
+  if(botRunning)return;
+  if(!prog.length){$("#progMsg").textContent="まずは左からブロックを追加しよう！";sfx.ng();return;}
+  botRunning=true;const myToken=++runToken;
+  $("#runProg").disabled=true;$("#clearBanner").classList.remove("show");
+  resetBotState();$("#botStatus").textContent="RUNNING...";$("#progMsg").textContent="3Dロボットがプログラムを実行中...";
+
+  const steps=[];
+  prog.forEach(b=>{
+    if(b.type==="repeat"){for(let r=1;r<=b.times;r++)b.body.forEach(ch=>steps.push({blk:ch,info:`${r}/${b.times}`}));}
+    else steps.push({blk:b,info:""});
+  });
+  if(!steps.length){$("#progMsg").textContent="「くりかえす」の中にブロックを入れてみよう！";stopProg();return;}
+
+  const st=STAGES[curStage],dirs=[[1,0],[0,1],[-1,0],[0,-1]];
+  let failed=false;
+  for(const step of steps){
+    if(myToken!==runToken)return;
+    renderScript(step.blk.id,step.info);
+    await wait(220);
+    if(myToken!==runToken)return;
+    const tp=step.blk.type;
+    if(tp==="move"){
+      const [dx,dy]=dirs[botState.dir],nx=botState.x+dx,ny=botState.y+dy;
+      const hitWall=nx<0||nx>=5||ny<0||ny>=5;
+      const hitRock=st.rocks.some(r=>r.x===nx&&r.y===ny);
+      if(hitWall||hitRock){
+        failed=true;$("#agriBot").classList.add("bump");setBotEyes("oops");sfx.ng();
+        $("#botStatus").textContent="STOPPED";
+        $("#progMsg").textContent=hitRock?"岩にぶつかった！ 右や左にまわってよけてみよう。":"畑のそとに出てしまうよ！ 進む回数や向きを見直そう。";
+        break;
+      }
+      botState.x=nx;botState.y=ny;updateBotPos();sfx.step();
+    }else if(tp==="right"){botState.dir=(botState.dir+1)%4;updateBotPos();sfx.step();}
+    else if(tp==="left"){botState.dir=(botState.dir+3)%4;updateBotPos();sfx.step();}
+    else if(tp==="harvest"){
+      const key=`${botState.x},${botState.y}`;
+      const crop=st.crops.find(c=>c.x===botState.x&&c.y===botState.y);
+      const bot=$("#agriBot");bot.classList.remove("harvesting");void bot.offsetWidth;bot.classList.add("harvesting");
+      if(crop&&!botState.harvested.has(key)){
+        botState.harvested.add(key);setBotEyes("happy");sfx.harvest();
+        const cell=$(`.cell[data-xy="${key}"]`,$("#arenaGrid"));
+        if(cell){cell.classList.add("harvested-flash");const pr=cell.querySelector(".prop-3d");if(pr)pr.classList.add("taken");}
+        $("#harvCount").textContent=String(botState.harvested.size);
+        spawnPop(botState.x,botState.y,"+1 収穫!");
+        setTimeout(()=>{if(botRunning)setBotEyes("normal");},300);
+      }else{spawnPop(botState.x,botState.y,"作物がないよ");sfx.ng();}
+    }
+    await wait(320);
+  }
+  if(myToken!==runToken)return;
+  botRunning=false;$("#runProg").disabled=false;renderScript();
+  if(!failed){
+    if(botState.harvested.size===st.crops.length){
+      $("#botStatus").textContent="CLEAR!";setBotEyes("happy");$("#agriBot").classList.add("win");
+      clearedStages.add(curStage);state.badges.robot=true;renderStageTabs();addScore("robot",1);sfx.win();
+      const r=$("#arenaWrap").getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,46);
+      $("#clearText").textContent=curStage<STAGES.length-1?"ばっちり！ プログラミングでロボットが自動で収穫できました。次のステージにも挑戦しよう！":"全ステージ制覇！ スマート農業エンジニアの才能あり！";
+      $("#nextStageBtn").style.display=curStage<STAGES.length-1?"inline-flex":"none";
+      $("#clearBanner").classList.add("show");$("#progMsg").textContent="ステージクリア！ すごい！";
+    }else{
+      $("#botStatus").textContent="TRY AGAIN";
+      $("#progMsg").textContent=`あと${st.crops.length-botState.harvested.size}個残っているよ！ ブロックを増やすか「くりかえす」を使ってみよう。`;
+    }
+  }
+}
+$("#runProg").addEventListener("click",runProgram);
+$("#resetBot").addEventListener("click",()=>{stopProg();sfx.tap();$("#clearBanner").classList.remove("show");resetBotState();$("#progMsg").textContent="ロボットをスタート位置にもどしました。";});
+$("#clearProg").addEventListener("click",()=>{stopProg();sfx.tap();prog=[];activeTarget="main";$("#clearBanner").classList.remove("show");resetBotState();renderScript();$("#progMsg").textContent="ブロックをすべて消しました。";});
+$("#hintProg").addEventListener("click",()=>{sfx.tap();$("#progMsg").textContent="ヒント："+STAGES[curStage].hint;});
+$("#speedBtn").addEventListener("click",()=>{speedMult=speedMult===1?2:1;$("#speedBtn").textContent="SPEED: "+speedMult+"x";sfx.tap();});
+$("#nextStageBtn").addEventListener("click",()=>{sfx.tap();loadStage(Math.min(STAGES.length-1,curStage+1));});
+$("#closeClearBtn").addEventListener("click",()=>{sfx.tap();$("#clearBanner").classList.remove("show");});
+loadStage(0);
+
+/* =====================================================================
+   05 AI FACT-CHECK & LIKE × IT JOB CARDS
+   ===================================================================== */
+const SAY=[
+ ["島根県の県庁所在地は松江市です。",true,""],
+ ["プログラミング言語Rubyは、松江市に住むまつもとゆきひろさんが開発しました。",true,""],
+ ["出雲大社は、島根県の西の端の益田市にあります。",false,"出雲大社があるのは出雲市です。"],
+ ["宍道湖はしじみで有名な、日本で一番大きい湖です。",false,"日本で一番大きい湖は琵琶湖です。"]
+];
+let aiHit=0;
+SAY.forEach(([t,ok,fix])=>{
+  const b=h("button",{class:"say"},h("span",{text:t}));
+  b.addEventListener("click",()=>{
+    b.disabled=true;
+    if(ok){b.classList.add("good");b.append(h("small",{text:"✓ これは正しい文です"}));$("#msgAi").textContent="正しい文でした。ほかをさがそう。";sfx.tap();}
+    else{
+      aiHit++;b.classList.add("bad");b.append(h("small",{text:"★ まちがい発見！ "+fix}));
+      if(aiHit===2)state.badges.ai=true;
+      addScore("ai",aiHit);
+      $("#msgAi").textContent=aiHit===2?"2つとも発見！ AIはもっともらしくまちがえます。確かめる力が武器になります。":"1つ発見！ もう1つまちがいがあります。";
+    }
+  });
+  $("#ai").append(b);
+});
+function renderJobs(){
+  const pick=state.likes.length?LIKES.filter(l=>state.likes.includes(l[0])):LIKES.slice(0,3);
+  const box=$("#jobs");box.replaceChildren();
+  pick.forEach(([name,,job,what])=>box.append(h("div",{class:"job"},h("small",{text:name+" × IT"}),h("h3",{text:job}),h("p",{text:what}))));
+  if(!state.likes.length)box.append(h("p",{class:"src",text:"これは例です。最初のページで好きなことを選ぶと、あなた用に変わります。",style:"grid-column:1/-1"}));
+}
+renderJobs();
+
+/* =====================================================================
+   07 CAREER PATHWAYS
+   ===================================================================== */
+const R=[
+ {l:"就職する",s:"働きながら学ぶ",y:55,d:"高校を出てすぐIT企業などで働く道。現場で仕事を覚え、資格の勉強を続ける人もいます。",p:["早く実務の経験を積める","給料をもらいながら学べる"]},
+ {l:"情報技術短期大学校（仮称）",s:"県立・令和11年4月開校予定",y:160,d:"島根県が新しくつくる予定の学校。ITを実践的に学び、県内で活躍する人を育てます。くわしい内容は今日の説明で聞いてください。",p:["みなさんが高校を卒業するころに開校予定","短い期間で実践的な力をつける"]},
+ {l:"専門学校",s:"分野をしぼって学ぶ",y:265,d:"ゲーム、Web、ネットワークなど、分野を決めて集中的に学ぶ道。",p:["作品づくりが中心","資格取得に強い学校が多い"]},
+ {l:"大学",s:"広く深く学ぶ",y:370,d:"情報系の学部だけでなく、文系や医療系の学部で学びながらITを組み合わせる道もあります。",p:["4年間で幅広く学べる","専門分野 × IT の力がつく"]}
+];
+const route=$("#route");
+R.forEach(r=>{
+  r.p1=s("path",{class:"rl",d:`M150 215 C240 215,220 ${r.y},300 ${r.y}`});
+  r.p2=s("path",{class:"rl",d:`M600 ${r.y} C680 ${r.y},660 215,740 215`});
+  route.append(r.p1,r.p2);
+});
+const mk=(cls,x,y,w,hh,l,sub)=>{
+  const g=s("g",{class:cls});
+  g.append(s("rect",{x:x-w/2,y:y-hh/2,width:w,height:hh,rx:12}));
+  g.append(s("text",{x,y:sub?y-2:y+7,style:l.length>10?"font-size:15.5px":""},l));
+  if(sub)g.append(s("text",{class:"s",x,y:y+18},sub));
+  return g;
+};
+route.append(mk("rn end",85,215,130,70,"高校卒業"),mk("rn end",815,215,150,84,"ITで働く","ITを使って働く"));
+R.forEach((r,i)=>{
+  r.g=mk("rn",450,r.y,300,64,r.l,r.s);
+  r.g.setAttribute("aria-label",r.l);
+  clickable(r.g,()=>{sfx.tap();pickRoute(i);});
+  route.append(r.g);
+});
+function pickRoute(i){
+  R.forEach((r,k)=>{
+    r.g.classList.toggle("sel",k===i);
+    r.p1.classList.toggle("hot",k===i);
+    r.p2.classList.toggle("hot",k===i);
+  });
+  const r=R[i],ul=h("ul",{style:"padding-left:1.25em;font-size:14.5px;margin-top:8px;display:grid;gap:4px;color:var(--ink-soft)"});
+  r.p.forEach(t=>ul.append(h("li",{text:t})));
+  $("#rdetail").replaceChildren(
+    h("span",{class:"tag",text:r.s}),
+    h("h3",{text:r.l,style:"font-size:21px;margin-top:8px"}),
+    h("p",{text:r.d,style:"font-size:14.5px;margin-top:6px;color:var(--ink-soft)"}),
+    ul,
+    h("p",{class:"src",text:"どの道を選んでも、あとから学び直して別の道に進むことができます。",style:"margin-top:12px"})
+  );
+}
+pickRoute(1);
+
+/* =====================================================================
+   08 3D HOLOGRAPHIC EXPLORER PASS
+   ===================================================================== */
+const TYPES={
+ make:["つくる人タイプ","エンジニア、デザイナー、ゲーム開発"],
+ plan:["ひらめく人タイプ","企画・PdM、Webディレクター、マーケター"],
+ ana:["見抜く人タイプ","AI・データ、セキュリティ、テスター"],
+ sup:["支える人タイプ","システムエンジニア、インフラ、医療や農業のシステム"]
+};
+function makeBarcodeSvg(){
+  const svg=s("svg",{class:"barcode",viewBox:"0 0 160 36","aria-hidden":"true"});
+  const bars=[3,2,1,4,2,1,3,1,2,4,1,3,2,1,4,2,3,1,2,3,1,4,2,1,3,2];
+  let x=4;
+  bars.forEach((w,i)=>{if(i%2===0)svg.append(s("rect",{x,y:2,width:w*2.2,height:32,fill:"#ffffff"}));x+=w*2.5;});
+  return svg;
+}
+function renderResult(){
+  const cnt={};
+  state.likes.forEach(n=>{const t=LIKES.find(l=>l[0]===n)[1];cnt[t]=(cnt[t]||0)+1;});
+  const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+  const ty=top?TYPES[top]:["探検中タイプ","最初のページで好きなことを選ぶと、タイプが決まります"];
+  const total=Object.values(state.score).reduce((a,b)=>a+b,0);
+
+  const dl=h("dl");
+  [
+    ["好きなこと",state.likes.join("、")||"まだ選んでいません"],
+    ["向いていそうな仕事",ty[1]],
+    ["3D宇宙で見つけた職種",state.liked||"① IT宇宙マップで職種の星をタップすると入ります"]
+  ].forEach(([a,b])=>dl.append(h("dt",{text:a}),h("dd",{text:b})));
+
+  const badges=h("div",{class:"badges-row"},
+    h("span",{class:"stamp"+(state.badges.space?" earned":""),text:state.badges.space?"★ 3D宇宙マップ探索済":"☆ 3D宇宙マップ未探索"}),
+    h("span",{class:"stamp"+(state.badges.robot?" earned":""),text:state.badges.robot?"★ 3D収穫ロボット開発済":"☆ 3D収穫ロボット未クリア"}),
+    h("span",{class:"stamp"+(state.badges.ai?" earned":""),text:state.badges.ai?"★ AI探偵クリア":"☆ AI探偵未クリア"})
+  );
+
+  const main=h("div",{class:"ticket-main"},
+    h("span",{class:"tag",text:"IT CAREER 3D EXPLORER PASS"}),
+    h("h3",{text:ty[0]}),
+    dl,
+    badges
+  );
+  const stub=h("div",{class:"ticket-stub"},
+    h("span",{class:"src",style:"font-family:var(--disp);letter-spacing:.16em",text:"TOTAL SCORE"}),
+    h("div",{class:"stub-score"},h("span",{text:String(total)}),h("small",{text:" / 10"})),
+    makeBarcodeSvg(),
+    h("span",{class:"src",style:"font-family:var(--disp);font-size:10.5px",text:"SHIMANE 3D DX // NO DATA SAVED"})
+  );
+  $("#result").replaceChildren(main,stub);
+}
+renderResult();
+</script>
+</body>
+</html>
