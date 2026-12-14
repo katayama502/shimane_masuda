@@ -823,6 +823,57 @@ nav>*{pointer-events:auto}
 }
 @keyframes popFloat{0%{opacity:1;transform:translate(-50%,0) translateZ(36px) scale(.85)}100%{opacity:0;transform:translate(-50%,-42px) translateZ(60px) scale(1.25)}}
 
+/* ---------- ROBOT EYE VIEW (3D FPV) + MINIMAP ---------- */
+.farm-card{position:relative}
+.farm-view{position:relative}
+.fpv{
+  position:relative;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;
+  background:#9fb8a6;border:2px solid rgba(56,238,255,.55);
+  box-shadow:0 14px 34px rgba(0,4,18,.6);
+}
+.farm-view:not(.fpv-on) .fpv{display:none}
+#fpvCanvas{display:block;width:100%;height:100%}
+.fpv-scan{position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),
+  radial-gradient(ellipse at center,transparent 58%,rgba(0,10,20,.55) 100%)}
+.fpv-hud{position:absolute;inset:0;pointer-events:none;font-family:var(--disp);color:#eafcff;text-shadow:0 1px 4px rgba(0,0,0,.85)}
+.fpv-rec{position:absolute;left:10px;top:8px;font-size:11px;font-weight:700;letter-spacing:.12em;display:flex;align-items:center;gap:6px}
+.fpv-rec i{width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 8px #ff3b3b;animation:recBlink 1.2s steps(2) infinite}
+@keyframes recBlink{50%{opacity:.15}}
+.fpv-dir{position:absolute;right:10px;top:8px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:7px;background:rgba(2,10,31,.55);border:1px solid rgba(56,238,255,.5)}
+.fpv-cross{position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);opacity:.65;
+  background:
+   linear-gradient(#8ef6ff,#8ef6ff) left top/10px 2px no-repeat,linear-gradient(#8ef6ff,#8ef6ff) left top/2px 10px no-repeat,
+   linear-gradient(#8ef6ff,#8ef6ff) right top/10px 2px no-repeat,linear-gradient(#8ef6ff,#8ef6ff) right top/2px 10px no-repeat,
+   linear-gradient(#8ef6ff,#8ef6ff) left bottom/10px 2px no-repeat,linear-gradient(#8ef6ff,#8ef6ff) left bottom/2px 10px no-repeat,
+   linear-gradient(#8ef6ff,#8ef6ff) right bottom/10px 2px no-repeat,linear-gradient(#8ef6ff,#8ef6ff) right bottom/2px 10px no-repeat}
+.fpv-detect{position:absolute;display:none;border:2px solid #34f5a0;border-radius:6px;box-shadow:0 0 12px rgba(52,245,160,.6),inset 0 0 12px rgba(52,245,160,.25)}
+.fpv-detect.show{display:block}
+.fpv-detect span{position:absolute;left:-2px;bottom:100%;margin-bottom:3px;white-space:nowrap;font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;background:#10b981;color:#02140c;text-shadow:none}
+.fpv-detect.picking{border-color:var(--yel);box-shadow:0 0 16px rgba(255,216,74,.8)}
+.fpv-detect.picking span{background:var(--yel)}
+.fpv-warn{position:absolute;left:50%;top:38px;transform:translateX(-50%);display:none;font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;background:rgba(190,24,60,.78);border:1px solid #fb7185;white-space:nowrap}
+.fpv-warn.show{display:block}
+.fpv-pop{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:26px;font-weight:900;color:var(--yel);opacity:0;white-space:nowrap}
+.fpv-pop.go{animation:fpvPop 1s ease-out forwards}
+@keyframes fpvPop{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-110%) scale(1)}}
+.fpv-flash{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 90px 30px rgba(255,40,60,.85)}
+.fpv-flash.go{animation:fpvFlash .5s ease-out}
+@keyframes fpvFlash{0%{opacity:1}100%{opacity:0}}
+.fpv-loading{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;background:rgba(2,10,31,.72)}
+.fpv-loading.hide{display:none}
+/* minimap: the original field, shown small and flat over the camera view */
+.farm-view.fpv-on .arena-perspective{position:absolute;left:8px;bottom:8px;width:clamp(92px,24%,124px);padding:0;perspective:none;z-index:6}
+.farm-view.fpv-on .arena-wrap{transform:none;padding:4px;border-radius:10px;border-width:1.5px;background:rgba(6,27,54,.86);box-shadow:0 6px 16px rgba(0,0,0,.55)}
+.farm-view.fpv-on .arena-grid{gap:2px;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))}
+.farm-view.fpv-on .cell{min-width:0;min-height:0;overflow:hidden}
+.farm-view.fpv-on .cell{border-radius:3px;box-shadow:none}
+.farm-view.fpv-on .cell::before{display:none}
+.farm-view.fpv-on .prop-3d{transform:none;filter:none;width:96%;height:96%}
+.farm-view.fpv-on .prop-3d.taken{transform:scale(0)}
+.farm-view.fpv-on #botLayer{inset:4px}
+.farm-view.fpv-on .bot-shadow,.farm-view.fpv-on .float-pop{display:none}
+.farm-view.fpv-on #agriBotInner{filter:none}
 .clear-banner{
   position:absolute;inset:0;z-index:16;border-radius:16px;
   background:rgba(2,10,31,.88);backdrop-filter:blur(8px);
@@ -983,7 +1034,7 @@ nav>*{pointer-events:auto}
   <div class="chap-pill" id="chapPill">00 / START</div>
   <div class="hdr-right">
     <button class="sfx-btn" id="sfxBtn" aria-pressed="false" aria-label="効果音のオンオフ">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><g id="sfxIcoOff"><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></g><g id="sfxIcoOn" style="display:none"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></g></svg>
       <span id="sfxLbl">SOUND OFF</span>
     </button>
     <div class="score" id="scoreBox" aria-live="polite">SCORE <b id="scoreNum">0</b> / 10</div>
@@ -1119,7 +1170,7 @@ nav>*{pointer-events:auto}
             <svg id="town" viewBox="0 0 800 480" role="group" aria-label="3Dホログラムのまちの地図。場所を選ぶとクイズが出ます"></svg>
           </div>
         </div>
-        <p class="src" style="padding:0 8px">3Dレーダー上の施設をタップ。5つ全部に答えよう。</p>
+        <p class="src" style="padding:0 8px">3Dレーダー上の施設をタップ。3つ全部に答えよう。</p>
       </div>
       <div class="card card-3d" id="quiz" aria-live="polite"></div>
     </div>
@@ -1131,8 +1182,8 @@ nav>*{pointer-events:auto}
   <div class="no">03</div>
   <div class="wrap">
     <div class="eyebrow rise">MINI PROGRAMMING / SCRATCH × 3D SMART AGRI</div>
-    <h2 class="rise" style="--d:1">ロボットを動かして、<em>作物を収穫</em>しよう！</h2>
-    <p class="lead rise" style="--d:2">スクラッチ風のブロックを組み合わせて、3Dの畑で農業ロボット「AGRI-BOT」を動かそう。ステージ1をクリアするとスコア＋1！</p>
+    <h2 class="rise" style="--d:1">ロボットの目線で、<em>トマトを収穫</em>しよう！</h2>
+    <p class="lead rise" style="--d:2">スクラッチ風のブロックを組み合わせて、ビニールハウスの収穫ロボット「AGRI-BOT」を動かそう。右の画面はロボットのカメラの映像。左下の地図で位置を確かめながら進もう。ステージをクリアするごとにスコア＋1！</p>
 
     <div class="stage-tabs rise" style="--d:3" id="stageTabs" role="tablist" aria-label="ステージ選択"></div>
 
@@ -1201,11 +1252,26 @@ nav>*{pointer-events:auto}
             <div class="farm-rule" id="stageDesc">作物のマスに乗って「作物をしゅうかく」しよう！</div>
           </div>
           <div style="display:flex;align-items:center;gap:6px">
-            <button class="cam-toggle" id="camToggle" aria-label="カメラ視点切替">3D視点</button>
+            <button class="cam-toggle" id="camToggle" aria-pressed="false" aria-label="ロボット視点と全体マップの切り替え">全体マップ</button>
             <span class="tag" id="botStatus">READY</span>
           </div>
         </div>
 
+        <div class="farm-view fpv-on" id="farmView">
+        <div class="fpv" id="fpv">
+          <canvas id="fpvCanvas" aria-label="収穫ロボットのカメラ映像（3D）"></canvas>
+          <div class="fpv-scan" aria-hidden="true"></div>
+          <div class="fpv-hud" aria-hidden="true">
+            <div class="fpv-rec"><i></i>AGRI-BOT CAM 01</div>
+            <div class="fpv-dir" id="fpvDir">向き：東 →</div>
+            <div class="fpv-cross"></div>
+            <div class="fpv-detect" id="fpvDetect"><span id="fpvDetectLbl">完熟トマト 97%</span></div>
+            <div class="fpv-warn" id="fpvWarn"></div>
+            <div class="fpv-pop" id="fpvPop"></div>
+          </div>
+          <div class="fpv-flash" id="fpvFlash" aria-hidden="true"></div>
+          <div class="fpv-loading" id="fpvLoading">3Dカメラを準備中…</div>
+        </div>
         <div class="arena-perspective">
           <div class="arena-wrap" id="arenaWrap">
             <div class="arena-grid" id="arenaGrid" aria-label="3Dロボットが動く畑のフィールド"></div>
@@ -1254,6 +1320,7 @@ nav>*{pointer-events:auto}
               </div>
             </div>
           </div>
+        </div>
           <div class="clear-banner" id="clearBanner">
             <span class="tag" style="background:rgba(255,216,74,.22);color:var(--yel);border-color:var(--yel)">MISSION CLEAR!</span>
             <h3>ぜんぶ収穫できた！</h3>
@@ -1416,6 +1483,7 @@ const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const DPR=()=>Math.min(window.devicePixelRatio||1,2.5);
 
 /* ---------- Optional Subtle WebAudio Synth ---------- */
+/* 教室で40台が一斉に鳴らないよう、音は必ずオフで始める（ボタンを押した端末だけオンになる） */
 let sfxOn=false,audioCtx=null;
 function playTone(freq,dur=0.09,type="sine",vol=0.08,slide=0){
   if(!sfxOn)return;
@@ -1442,6 +1510,8 @@ $("#sfxBtn").addEventListener("click",()=>{
   sfxOn=!sfxOn;
   $("#sfxBtn").setAttribute("aria-pressed",String(sfxOn));
   $("#sfxLbl").textContent=sfxOn?"SOUND ON":"SOUND OFF";
+  $("#sfxIcoOn").style.display=sfxOn?"":"none";
+  $("#sfxIcoOff").style.display=sfxOn?"none":"";
   if(sfxOn)sfx.ok();
 });
 
@@ -2383,26 +2453,18 @@ ppl.addEventListener("input",runIt);runIt();
    ===================================================================== */
 const hex=(r)=>{let p=[];for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/6;p.push((r*Math.cos(a)).toFixed(1)+","+(r*Math.sin(a)).toFixed(1));}return p.join(" ");};
 const SPOTS=[
- {k:"病",l:"病院",x:150,y:115,img:"assets/industry-medical.jpg",alt:"AI画像診断のホログラムで医師をサポートする医療DX",
+ {k:"病",l:"病院",x:150,y:130,img:"assets/industry-medical.jpg",alt:"AI画像診断のホログラムで医師をサポートする医療DX",
   q:"レントゲンやCTの画像を見て、医師を手伝うAIがある。本当？",
   o:["本当。病気が疑われる場所に印をつけて知らせる","うそ。画像はAIには読めない"],a:0,
   e:"AIが見落としを減らす手伝いをします。最後に判断するのは医師です。",j:"AI・データ / システムエンジニア"},
- {k:"農",l:"田んぼ・畑",x:650,y:115,img:"assets/industry-agri.jpg",alt:"ドローンと自動収穫ロボットが活躍するスマート農業",
+ {k:"農",l:"田んぼ・畑",x:650,y:130,img:"assets/industry-agri.jpg",alt:"ドローンと自動収穫ロボットが活躍するスマート農業",
   q:"農薬や肥料をまく仕事で、いま広がっている道具は？",
   o:["気球","ドローン"],a:1,
   e:"ドローンなら短時間で広い田畑にまけます。島根県内の高校でも、ドローンを使うスマート農業を学ぶ授業があります。",j:"組込み・ロボット",toRobot:true},
- {k:"工",l:"工場",x:130,y:355,img:"assets/industry-factory.jpg",alt:"AIカメラとロボットアームが稼働するDX工場",
+ {k:"工",l:"工場",x:400,y:395,img:"assets/industry-factory.jpg",alt:"AIカメラとロボットアームが稼働するDX工場",
   q:"製品のキズを見つける検査。島根県内の工場でも導入されたのは？",
   o:["AIカメラによる画像検査","検査専用の犬"],a:0,
-  e:"人の目で見ていた検査をAIカメラが手伝い、品質と作る速さを上げています。",j:"AI・データ / 組込み・ロボット"},
- {k:"店",l:"お店",x:670,y:355,img:"assets/hero-future-lab.jpg",alt:"デジタル技術でお店やサービスを支えるIT開発",
-  q:"飲食店がタブレット注文を入れると、何が起きる？",
-  o:["料理が自動で出てくる","聞きまちがいが減り、店員は接客に集中できる"],a:1,
-  e:"注文を取る時間が減り、少ない人数でもお店を回せます。売れ行きのデータも残ります。",j:"Webエンジニア / 営業・ITコンサル"},
- {k:"建",l:"建設現場",x:400,y:405,img:"assets/industry-factory.jpg",alt:"デジタル化と自動化が進む現場テクノロジー",
-  q:"解体工事で「どの重機を使うか」を選ぶ仕事を、デジタルで効率化した会社が島根にある。本当？",
-  o:["本当","うそ"],a:0,
-  e:"ベテランの経験に頼っていた判断を、デジタルの力でだれでもできるようにした例です。",j:"システムエンジニア"}
+  e:"人の目で見ていた検査をAIカメラが手伝い、品質と作る速さを上げています。",j:"AI・データ / 組込み・ロボット"}
 ];
 const town=$("#town"),C={x:400,y:215};const answered={};
 const tDefs=s("defs");
@@ -2414,7 +2476,7 @@ tDefs.append(rg,cg);town.append(tDefs);
 [110,195,270].forEach(r=>town.append(s("circle",{cx:C.x,cy:C.y,r,fill:"none",stroke:"rgba(56,238,255,.16)","stroke-dasharray":"4 8"})));
 town.append(s("path",{class:"radar-sweep",d:`M${C.x} ${C.y} L${C.x+265} ${C.y-92} A280 280 0 0 1 ${C.x+265} ${C.y+92} Z`,fill:"url(#radarGrad)"}));
 SPOTS.forEach(sp=>town.append(s("line",{class:"road",x1:C.x,y1:C.y,x2:sp.x,y2:sp.y})));
-[[0,1],[0,2],[1,3],[2,4],[3,4]].forEach(([a,b])=>town.append(s("line",{class:"road",x1:SPOTS[a].x,y1:SPOTS[a].y,x2:SPOTS[b].x,y2:SPOTS[b].y,style:"opacity:.45"})));
+[[0,1],[0,2],[1,2]].forEach(([a,b])=>town.append(s("line",{class:"road",x1:SPOTS[a].x,y1:SPOTS[a].y,x2:SPOTS[b].x,y2:SPOTS[b].y,style:"opacity:.45"})));
 const core=s("g",{class:"core"});
 core.append(s("ellipse",{cx:C.x,cy:C.y+22,rx:52,ry:20,fill:"rgba(0,0,0,.45)"}),s("circle",{cx:C.x,cy:C.y,r:52}),s("text",{x:C.x,y:C.y-2},"ITの"),s("text",{x:C.x,y:C.y+20},"会社"));
 town.append(core);
@@ -2437,7 +2499,7 @@ function quiz(i){
   const n=Object.keys(answered).length;
   const banner=h("div",{class:"scene-banner"},
     h("img",{src:sp.img,alt:sp.alt}),
-    h("div",{class:"scene-badge"},h("span",{class:"tag",text:sp.l+" ／ "+n+" / 5 回答ずみ"}))
+    h("div",{class:"scene-badge"},h("span",{class:"tag",text:sp.l+" ／ "+n+" / "+SPOTS.length+" 回答ずみ"}))
   );
   const box=h("div",{class:"opts"}),ex=h("div");
   const show=()=>{
@@ -2476,7 +2538,7 @@ const CROP_SVGS={
   corn:`<svg class="crop-svg" viewBox="0 0 64 64" aria-label="トウモロコシ"><defs><linearGradient id="crnG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#facc15"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><ellipse cx="32" cy="30" rx="13" ry="20" fill="url(#crnG)"/><path d="M24 20h16M22 28h20M22 36h20M25 44h14" stroke="rgba(146,64,14,.5)" stroke-width="2"/><path d="M32 55 C18 49,13 34,20 26 C22 36,26 44,32 50 C38 44,42 36,44 26 C51 34,46 49,32 55 Z" fill="#22c55e"/></svg>`,
   rice:`<svg class="crop-svg" viewBox="0 0 64 64" aria-label="イネ"><path d="M32 55 Q30 34 42 13" fill="none" stroke="#eab308" stroke-width="3.8" stroke-linecap="round"/><path d="M32 55 Q24 36 18 19" fill="none" stroke="#ca8a04" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="42" cy="18" rx="5.5" ry="3.2" transform="rotate(-35 42 18)" fill="#fef08a"/><ellipse cx="38" cy="26" rx="5.5" ry="3.2" transform="rotate(-25 38 26)" fill="#facc15"/><ellipse cx="22" cy="24" rx="5.5" ry="3.2" transform="rotate(30 22 24)" fill="#fef08a"/><ellipse cx="26" cy="33" rx="5.5" ry="3.2" transform="rotate(20 26 33)" fill="#facc15"/></svg>`
 };
-const ROCK_SVG=`<svg width="100%" height="100%" viewBox="0 0 64 64" aria-label="岩"><polygon points="9,49 16,21 34,12 53,24 57,49 42,56 19,56" fill="#334155" stroke="#94a3b8" stroke-width="2"/><polygon points="16,21 34,12 39,34 21,39" fill="#64748b"/><polygon points="34,12 53,24 39,34" fill="#94a3b8"/></svg>`;
+const ROCK_SVG=`<svg width="100%" height="100%" viewBox="0 0 64 64" aria-label="収穫コンテナ"><rect x="10" y="30" width="44" height="24" rx="3" fill="#eab308" stroke="#713f12" stroke-width="2"/><rect x="13" y="10" width="38" height="22" rx="3" fill="#facc15" stroke="#713f12" stroke-width="2"/><path d="M16 38h32M16 46h32M19 17h26M19 24h26" stroke="#a16207" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 
 const STAGES=[
   {
@@ -2492,16 +2554,16 @@ const STAGES=[
     name:"STAGE 2: L字の畑",
     desc:"上に2マス収穫してから、右にまわって2マス収穫しよう！",
     start:{x:1,y:3,dir:3},
-    crops:[{x:1,y:2,k:"corn"},{x:1,y:1,k:"corn"},{x:2,y:1,k:"tomato"},{x:3,y:1,k:"tomato"}],
+    crops:[{x:1,y:2,k:"tomato"},{x:1,y:1,k:"tomato"},{x:2,y:1,k:"tomato"},{x:3,y:1,k:"tomato"}],
     rocks:[{x:2,y:3},{x:3,y:3},{x:3,y:2}],
     hint:"「くりかえす(2回){すすむ, しゅうかく}」→「右に90°まわる」→「くりかえす(2回){すすむ, しゅうかく}」で完璧！",
     starter:[]
   },
   {
-    name:"STAGE 3: 岩をよけて全収穫",
-    desc:"チャレンジ！ 岩をよけながら5つ全部の作物を収穫しよう。",
+    name:"STAGE 3: コンテナをよけて全収穫",
+    desc:"チャレンジ！ 収穫コンテナをよけながら、5か所のトマトを全部収穫しよう。",
     start:{x:0,y:3,dir:0},
-    crops:[{x:1,y:3,k:"rice"},{x:1,y:1,k:"tomato"},{x:2,y:1,k:"corn"},{x:3,y:1,k:"tomato"},{x:3,y:3,k:"rice"}],
+    crops:[{x:1,y:3,k:"tomato"},{x:1,y:1,k:"tomato"},{x:2,y:1,k:"tomato"},{x:3,y:1,k:"tomato"},{x:3,y:3,k:"tomato"}],
     rocks:[{x:2,y:3},{x:2,y:2}],
     hint:"1マスすすむ→しゅうかく→左にまわる→2回すすむ→しゅうかく→右にまわる→2回(すすむ+しゅうかく)→右にまわる→2回すすむ→しゅうかく！",
     starter:[]
@@ -2521,11 +2583,17 @@ const BLOCK_META={
   repeat:{label:"くりかえす",cls:"c-ctrl"}
 };
 
-$("#camToggle").addEventListener("click",()=>{
-  topView=!topView;sfx.tap();
-  $("#arenaWrap").classList.toggle("top-view",topView);
-  $("#camToggle").textContent=topView?"真上視点":"3D視点";
-});
+/* ロボット視点（3Dカメラ映像＋小さな地図）と、全体マップ（もとの3Dジオラマ）を切り替える */
+const fpvCall=(m,...a)=>{try{if(window.FPV&&typeof FPV[m]==="function")FPV[m](...a);}catch(e){console.warn("FPV",e);}};
+function setFarmMode(fpvOn){
+  $("#farmView").classList.toggle("fpv-on",fpvOn);
+  $("#camToggle").textContent=fpvOn?"全体マップ":"ロボット視点";
+  $("#camToggle").setAttribute("aria-pressed",String(!fpvOn));
+  fpvCall("setActive",fpvOn);
+}
+$("#camToggle").addEventListener("click",()=>{sfx.tap();setFarmMode(!$("#farmView").classList.contains("fpv-on"));});
+/* 3Dモジュールから今の状態を読むための窓口（読み取りのみ） */
+window.AGRI_BRIDGE={stage:()=>STAGES[curStage],bot:()=>botState};
 
 function renderStageTabs(){
   const box=$("#stageTabs");box.replaceChildren();
@@ -2558,6 +2626,7 @@ function resetBotState(){
   $("#harvTotal").textContent=String(st.crops.length);
   $("#agriBot").classList.remove("win","bump","harvesting");
   setBotEyes("normal");renderArena();updateBotPos();
+  fpvCall("reset",st,botState);
 }
 
 function setBotEyes(mode){
@@ -2709,13 +2778,15 @@ async function runProgram(){
       const hitRock=st.rocks.some(r=>r.x===nx&&r.y===ny);
       if(hitWall||hitRock){
         failed=true;$("#agriBot").classList.add("bump");setBotEyes("oops");sfx.ng();
+        fpvCall("bump",hitRock?"crate":"edge",280/speedMult);
         $("#botStatus").textContent="STOPPED";
-        $("#progMsg").textContent=hitRock?"岩にぶつかった！ 右や左にまわってよけてみよう。":"畑のそとに出てしまうよ！ 進む回数や向きを見直そう。";
+        $("#progMsg").textContent=hitRock?"コンテナにぶつかった！ 右や左にまわってよけてみよう。":"畑のそとに出てしまうよ！ 進む回数や向きを見直そう。";
         break;
       }
       botState.x=nx;botState.y=ny;updateBotPos();sfx.step();
-    }else if(tp==="right"){botState.dir=(botState.dir+1)%4;updateBotPos();sfx.step();}
-    else if(tp==="left"){botState.dir=(botState.dir+3)%4;updateBotPos();sfx.step();}
+      fpvCall("move",botState,380/speedMult);
+    }else if(tp==="right"){botState.dir=(botState.dir+1)%4;updateBotPos();sfx.step();fpvCall("turn",1,botState,380/speedMult);}
+    else if(tp==="left"){botState.dir=(botState.dir+3)%4;updateBotPos();sfx.step();fpvCall("turn",-1,botState,380/speedMult);}
     else if(tp==="harvest"){
       const key=`${botState.x},${botState.y}`;
       const crop=st.crops.find(c=>c.x===botState.x&&c.y===botState.y);
@@ -2726,8 +2797,9 @@ async function runProgram(){
         if(cell){cell.classList.add("harvested-flash");const pr=cell.querySelector(".prop-3d");if(pr)pr.classList.add("taken");}
         $("#harvCount").textContent=String(botState.harvested.size);
         spawnPop(botState.x,botState.y,"+1 収穫!");
+        fpvCall("harvest",key,botState,520/speedMult);
         setTimeout(()=>{if(botRunning)setBotEyes("normal");},300);
-      }else{spawnPop(botState.x,botState.y,"作物がないよ");sfx.ng();}
+      }else{spawnPop(botState.x,botState.y,"作物がないよ");sfx.ng();fpvCall("harvestMiss",botState,crop?"done":"none");}
     }
     await wait(320);
   }
@@ -2736,7 +2808,7 @@ async function runProgram(){
   if(!failed){
     if(botState.harvested.size===st.crops.length){
       $("#botStatus").textContent="CLEAR!";setBotEyes("happy");$("#agriBot").classList.add("win");
-      clearedStages.add(curStage);state.badges.robot=true;renderStageTabs();addScore("robot",1);sfx.win();
+      clearedStages.add(curStage);state.badges.robot=true;renderStageTabs();addScore("robot",clearedStages.size);sfx.win();fpvCall("win");
       const r=$("#arenaWrap").getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,46);
       $("#clearText").textContent=curStage<STAGES.length-1?"ばっちり！ プログラミングでロボットが自動で収穫できました。次のステージにも挑戦しよう！":"全ステージ制覇！ スマート農業エンジニアの才能あり！";
       $("#nextStageBtn").style.display=curStage<STAGES.length-1?"inline-flex":"none";
@@ -2886,6 +2958,367 @@ function renderResult(){
   $("#result").replaceChildren(main,stub);
 }
 renderResult();
+</script>
+<!-- ==================== ロボット視点の3Dカメラ映像（プチ開発） ====================
+     three.js は assets/vendor に同梱（MITライセンス）。外部への通信・保存はしない。
+     教室の端末の負担を減らすため、画面が見えていて、動きがあるときだけ描画する。 -->
+<script type="module">
+import * as THREE from "./assets/vendor/three.min.js";
+
+const view=document.getElementById("farmView"),wrap=document.getElementById("fpv"),canvas=document.getElementById("fpvCanvas");
+const el=id=>document.getElementById(id);
+const hud={dir:el("fpvDir"),detect:el("fpvDetect"),detectLbl:el("fpvDetectLbl"),warn:el("fpvWarn"),pop:el("fpvPop"),flash:el("fpvFlash"),loading:el("fpvLoading")};
+const B=window.AGRI_BRIDGE;
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const DIRS=[[1,0],[0,1],[-1,0],[0,-1]],DIRNAME=["東 →","南 ↓","西 ←","北 ↑"];
+const EYE=0.9,BACK=0.3,CORNER=0.34,PITCH=-0.1;
+
+let built=false,renderer,scene,camera,fieldTex,fieldCanvas,stageGroup=null,stageRef=null;
+let redMesh=null,calMesh=null,redOrig=null,calOrig=null,plantsByCell={};
+let pose={cx:0,cz:0,yaw:0},yawGoal=0,camTw=null,bumpTw=null,armTw=null;
+let bot={x:0,y:2,dir:0},harvested=new Set(),visible=false,raf=0;
+const ZERO=new THREE.Matrix4().makeScale(0,0,0);
+
+/* ---------- 起動：WebGLが使えない端末では「全体マップ」だけで遊べるようにする ---------- */
+function fallback(msg){
+  try{window.setFarmMode&&window.setFarmMode(false);}catch{}
+  const t=el("camToggle");if(t)t.hidden=true;
+  hud.loading.textContent=msg||"この端末では3D映像を表示できません。地図で遊べます。";
+}
+function hasWebGL(){try{const c=document.createElement("canvas");return !!(c.getContext("webgl2")||c.getContext("webgl"));}catch{return false;}}
+
+window.FPV={
+  reset(st,b){bot={x:b.x,y:b.y,dir:b.dir};harvested=new Set(b.harvested);if(!built)return;if(st!==stageRef)buildStage(st);restoreTomatoes();snapPose();kick();},
+  move(b,dur){bot={x:b.x,y:b.y,dir:b.dir};if(!built)return;camTw={t0:performance.now(),dur,from:{...pose},to:{cx:b.x-2,cz:b.y-2,yaw:yawGoal},bob:true};hideHud();kick();},
+  turn(d,b,dur){bot={x:b.x,y:b.y,dir:b.dir};if(!built)return;yawGoal-=d*Math.PI/2;camTw={t0:performance.now(),dur,from:{...pose},to:{cx:pose.cx,cz:pose.cz,yaw:yawGoal}};hideHud();kick();},
+  bump(kind,dur){if(!built)return;bumpTw={t0:performance.now(),dur:Math.max(dur,260)};flash();warn(kind==="crate"?"収穫コンテナに衝突！":"畑のはしです！ これ以上進めません");kick();},
+  harvest(key,b,dur){harvested.add(key);if(!built)return;startHarvest(key,dur);},
+  harvestMiss(b,kind){if(!built)return;popText(kind==="done"?"もう収穫ずみ":"トマトがないよ","#fb7185");},
+  win(){if(!built)return;popText("MISSION CLEAR!","#ffd84a");},
+  setActive(on){if(on&&built){resize();kick();}}
+};
+
+if(!hasWebGL())fallback();
+else{
+  const io=new IntersectionObserver(es=>{
+    visible=es.some(e=>e.isIntersecting);
+    if(visible&&!built){try{init();}catch(e){console.warn(e);fallback();}}
+    if(visible)kick();
+  },{threshold:0.05});
+  io.observe(wrap);
+}
+
+/* ---------- 小さな道具 ---------- */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function canvasTex(w,h,draw,rep){const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep);}t.userData.canvas=c;return t;}
+const _q=new THREE.Quaternion(),_s=new THREE.Vector3(),_up=new THREE.Vector3(0,1,0);
+function mat(pos,quat,scale){return new THREE.Matrix4().compose(pos,quat||new THREE.Quaternion(),scale||new THREE.Vector3(1,1,1));}
+function seg(a,b,r){const d=new THREE.Vector3().subVectors(b,a),len=d.length();return mat(new THREE.Vector3().addVectors(a,b).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(_up,d.normalize()),new THREE.Vector3(r,len,r));}
+function inst(geo,material,list,colors,shadow=true){
+  const m=new THREE.InstancedMesh(geo,material,Math.max(1,list.length));
+  m.count=list.length;list.forEach((mx,i)=>{m.setMatrixAt(i,mx);if(colors)m.setColorAt(i,colors[i]);});
+  m.castShadow=shadow;m.receiveShadow=true;return m;
+}
+const look=yaw=>[-Math.sin(yaw),-Math.cos(yaw)];
+const yawFor=dir=>-Math.PI/2-dir*Math.PI/2;
+const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+
+/* ---------- テクスチャ（すべてその場で描く。画像の読み込みなし） ---------- */
+function soilTex(){return canvasTex(256,256,(g,w,h)=>{
+  g.fillStyle="#6a4e33";g.fillRect(0,0,w,h);const r=rng(7);
+  for(let i=0;i<2600;i++){const v=r();g.fillStyle=v<.5?`rgba(40,26,14,${.25+r()*.3})`:`rgba(160,128,92,${.15+r()*.25})`;g.fillRect(r()*w,r()*h,1+r()*2.5,1+r()*2.5);}
+  for(let i=0;i<40;i++){g.fillStyle=`rgba(190,180,165,${.4+r()*.4})`;g.beginPath();g.ellipse(r()*w,r()*h,1.5+r()*3,1+r()*2,r()*3,0,7);g.fill();}
+},14);}
+function leafTex(){return canvasTex(256,128,(g,w,h)=>{
+  const leaflet=(x,y,len,wid,ang,big)=>{
+    g.save();g.translate(x,y);g.rotate(ang);
+    const grd=g.createLinearGradient(0,-wid,0,wid);grd.addColorStop(0,"#6fb046");grd.addColorStop(1,"#3f7d27");g.fillStyle=grd;
+    g.beginPath();const N=34;
+    for(let i=0;i<=N;i++){const t=i/N,a=t*Math.PI*2,serr=1+.09*Math.sin(t*Math.PI*2*(big?11:8));
+      const u=Math.cos(a)*.5+.5,px=u*len,py=Math.sin(a)*wid*Math.pow(Math.sin(Math.PI*Math.pow(u,.8)),.6)*serr;
+      i?g.lineTo(px,py):g.moveTo(px,py);}
+    g.closePath();g.fill();
+    g.strokeStyle="rgba(200,240,160,.45)";g.lineWidth=1.4;g.beginPath();g.moveTo(2,0);g.lineTo(len*.92,0);g.stroke();
+    g.restore();
+  };
+  g.strokeStyle="#3d6a28";g.lineWidth=4;g.beginPath();g.moveTo(4,64);g.quadraticCurveTo(128,58,236,66);g.stroke();
+  [[52,.7],[104,.62],[156,.55]].forEach(([x,a],i)=>{const s=1-i*.12;leaflet(x,63,62*s,15*s,-a);leaflet(x,65,62*s,15*s,a);});
+  leaflet(190,64,64,22,0,true);
+});}
+function crateTex(){return canvasTex(256,160,(g,w,h)=>{
+  g.fillStyle="#f0bd22";g.fillRect(0,0,w,h);
+  g.fillStyle="rgba(255,255,255,.25)";g.fillRect(0,0,w,10);g.fillStyle="rgba(120,70,0,.35)";g.fillRect(0,h-12,w,12);
+  g.fillStyle="#5c3a05";for(let r=0;r<3;r++)for(let c=0;c<6;c++){const x=18+c*38,y=34+r*36;g.beginPath();g.roundRect(x,y,26,18,6);g.fill();}
+  g.fillStyle="#3b2503";g.beginPath();g.roundRect(98,12,60,14,7);g.fill();
+});}
+function skyTex(){return canvasTex(8,256,(g,w,h)=>{const grd=g.createLinearGradient(0,0,0,h);grd.addColorStop(0,"#e9f4fa");grd.addColorStop(.55,"#d6e8e6");grd.addColorStop(1,"#b7cdb9");g.fillStyle=grd;g.fillRect(0,0,w,h);});}
+function drawField(st){
+  const g=fieldCanvas.getContext("2d"),W=fieldCanvas.width,C=W/5,r=rng(11);
+  g.fillStyle="#7c6345";g.fillRect(0,0,W,W);
+  for(let i=0;i<5200;i++){g.fillStyle=r()<.5?`rgba(50,34,18,${.2+r()*.25})`:`rgba(180,150,110,${.12+r()*.2})`;g.fillRect(r()*W,r()*W,1+r()*2,1+r()*2);}
+  const s=st.start;
+  g.fillStyle="rgba(37,99,235,.55)";g.fillRect(s.x*C+6,s.y*C+6,C-12,C-12);
+  g.save();g.translate(s.x*C+C/2,s.y*C+C/2);g.fillStyle="#fff";g.font="bold 22px sans-serif";g.textAlign="center";g.fillText("START",0,-18);
+  g.rotate(s.dir*Math.PI/2);g.beginPath();g.moveTo(30,14);g.lineTo(6,0);g.lineTo(6,28);g.closePath();g.moveTo(-26,10);g.rect(-26,10,32,8);g.fill();g.restore();
+  g.strokeStyle="rgba(240,234,214,.75)";g.lineWidth=4;
+  for(let i=1;i<5;i++){g.beginPath();g.moveTo(i*C,0);g.lineTo(i*C,W);g.moveTo(0,i*C);g.lineTo(W,i*C);g.stroke();}
+  g.lineWidth=10;g.strokeRect(5,5,W-10,W-10);
+  fieldTex.needsUpdate=true;
+}
+
+/* ---------- トマトの株をつくる ---------- */
+const PL={stake:[],stem:[],leaf:[],leafC:[],tom:[],tomC:[],cal:[],twig:[]};
+function newPL(){return{stake:[],stem:[],leaf:[],leafC:[],tom:[],tomC:[],cal:[],twig:[]};}
+function addPlant(out,x,z,seed,opt={}){
+  const r=rng(seed),H=1.42+r()*.25,stem=new THREE.Vector3(x,0,z);
+  out.stake.push(mat(new THREE.Vector3(x+.01,1.25,z+.01),null,new THREE.Vector3(.0035,2.5,.0035)));
+  out.stem.push(mat(new THREE.Vector3(x,H/2,z),new THREE.Quaternion().setFromEuler(new THREE.Euler((r()-.5)*.06,0,(r()-.5)*.06)),new THREE.Vector3(.014,H,.014)));
+  const inA=opt.inward!=null?opt.inward:null;
+  for(let i=0;i<16;i++){
+    const hgt=.2+(H-.22)*(i/15);let a=i*2.4+r()*.5;
+    if(inA!=null&&hgt<1.2){let d=Math.atan2(Math.sin(a-inA),Math.cos(a-inA));if(Math.abs(d)<1.1)a+=d>0?1.3:-1.3;}
+    const sc=(i>12?.7:1)*(.9+r()*.4);
+    const q=new THREE.Quaternion().setFromEuler(new THREE.Euler((r()-.5)*1.3,a,-(.35+r()*.6),"YZX"));
+    out.leaf.push(mat(new THREE.Vector3(x,hgt,z),q,new THREE.Vector3(sc,sc,sc)));
+    out.leafC.push(new THREE.Color().setHSL(.24+r()*.06,.4+r()*.15,.5+r()*.16));
+  }
+  const trusses=[];
+  [.5,.78,1.06].forEach((th,ti)=>{
+    const ang=(inA!=null?inA+(r()-.5)*.6:r()*6.28),dir=new THREE.Vector3(Math.cos(ang),0,-Math.sin(ang));
+    const c=new THREE.Vector3(x,th+r()*.05,z).addScaledVector(dir,.12);
+    out.twig.push(seg(new THREE.Vector3(x,c.y+.1,z),c.clone().add(new THREE.Vector3(0,.05,0)),.006));
+    const ripe=opt.ripe?ti<2:(r()<.12&&ti===0);
+    const idx=[];
+    const n=4+(r()*2|0),side=new THREE.Vector3(-dir.z,0,dir.x);
+    for(let k=0;k<n;k++){
+      const rad=.034+r()*.01;
+      const p=c.clone().addScaledVector(dir,(k%2?.03:-.01)+r()*.03).addScaledVector(side,(k-(n-1)/2)*.06+(r()-.5)*.02).add(new THREE.Vector3(0,(r()-.5)*.05-(k%2)*.035,0));
+      idx.push(out.tom.length);
+      out.tom.push(mat(p,null,new THREE.Vector3(rad,rad*.86,rad)));
+      out.tomC.push(ripe?new THREE.Color().setHSL(.005+r()*.02,.78,.42+r()*.06):(opt.ripe||r()<.85?new THREE.Color().setHSL(.2+r()*.04,.55,.3+r()*.06):new THREE.Color().setHSL(.07,.75,.45)));
+      out.cal.push(mat(p.clone().add(new THREE.Vector3(0,rad*.86,0)),null,new THREE.Vector3(.02,.012,.02)));
+    }
+    trusses.push({center:c,idx,ripe});
+  });
+  return trusses;
+}
+let GEO,MAT,SUN;
+function plantMeshes(o,group,shadow){
+  const meshes={
+    stake:inst(GEO.cyl,MAT.stake,o.stake,null,shadow),
+    stem:inst(GEO.cyl,MAT.stem,o.stem,null,shadow),
+    twig:inst(GEO.cyl,MAT.stem,o.twig,null,false),
+    leaf:inst(GEO.leaf,MAT.leaf,o.leaf,o.leafC,shadow),
+    tom:inst(GEO.tom,MAT.tom,o.tom,o.tomC,shadow),
+    cal:inst(GEO.cal,MAT.cal,o.cal,null,false)
+  };
+  Object.values(meshes).forEach(m=>group.add(m));return meshes;
+}
+
+/* ---------- シーン全体 ---------- */
+function init(){
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"default"});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
+  scene=new THREE.Scene();scene.background=skyTex();scene.fog=new THREE.Fog(0xcfe0d6,4.5,17);
+  camera=new THREE.PerspectiveCamera(64,4/3,.02,40);camera.rotation.order="YXZ";scene.add(camera);
+
+  scene.add(new THREE.HemisphereLight(0xf2fbff,0x6b5638,1.7));
+  const sun=new THREE.DirectionalLight(0xfff1d8,2.6);sun.position.set(3.5,9,4.5);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:25});
+  sun.shadow.bias=-.0005;sun.shadow.normalBias=.02;scene.add(sun,sun.target);SUN=sun;
+
+  GEO={cyl:new THREE.CylinderGeometry(1,1,1,7),tom:new THREE.SphereGeometry(1,18,14),cal:new THREE.ConeGeometry(1,1,5),
+       leaf:new THREE.PlaneGeometry(.46,.23).rotateX(-Math.PI/2).translate(.21,0,0)};
+  MAT={stake:new THREE.MeshStandardMaterial({color:0xe2dccb,roughness:.9}),
+       stem:new THREE.MeshStandardMaterial({color:0x4f8a2e,roughness:.7}),
+       leaf:new THREE.MeshStandardMaterial({map:leafTex(),alphaTest:.45,side:THREE.DoubleSide,roughness:.78}),
+       tom:new THREE.MeshStandardMaterial({color:0xffffff,roughness:.28,metalness:0}),
+       cal:new THREE.MeshStandardMaterial({color:0x2f6b1f,roughness:.8})};
+
+  // 地面と畑（5×5のマス目）
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,40).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:soilTex(),roughness:1}));
+  ground.receiveShadow=true;scene.add(ground);
+  fieldTex=canvasTex(640,640,()=>{});fieldCanvas=fieldTex.userData.canvas;
+  const field=new THREE.Mesh(new THREE.PlaneGeometry(5,5).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:fieldTex,roughness:.95}));
+  field.position.y=.004;field.receiveShadow=true;scene.add(field);
+  const curbM=new THREE.MeshStandardMaterial({color:0xa9a79e,roughness:.9});
+  [[0,-2.54,5.16,.08],[0,2.54,5.16,.08],[-2.54,0,.08,5.16],[2.54,0,.08,5.16]].forEach(([x,z,w,d])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,.07,d),curbM);m.position.set(x,.035,z);m.receiveShadow=true;scene.add(m);});
+
+  // ビニールハウスの骨組みとフィルム
+  const pipe=new THREE.MeshStandardMaterial({color:0xcfd5da,metalness:.55,roughness:.4});
+  const R=5.3,BASE=1.8;
+  for(let z=-10;z<=10;z+=2){
+    const a=new THREE.Mesh(new THREE.TorusGeometry(R,.035,6,36,Math.PI),pipe);a.position.set(0,BASE,z);scene.add(a);
+    [-R,R].forEach(x=>{const p=new THREE.Mesh(GEO.cyl,pipe);p.scale.set(.035,BASE,.035);p.position.set(x,BASE/2,z);scene.add(p);});
+  }
+  [0,.55,-.55,1.1,-1.1].forEach(t=>{const p=new THREE.Mesh(GEO.cyl,pipe);p.scale.set(.025,22,.025);p.rotation.x=Math.PI/2;p.position.set(Math.sin(t)*R,BASE+Math.cos(t)*R,0);scene.add(p);});
+  const film=new THREE.Mesh(new THREE.CylinderGeometry(R+.05,R+.05,22,40,1,true),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.16,side:THREE.BackSide,depthWrite:false}));
+  film.rotation.x=Math.PI/2;film.position.y=BASE;scene.add(film);
+
+  // まわりのトマト畑（収穫しない、背景）
+  const bg=newPL();let sd=100;const beds=[];
+  [-4.4,-3.5,3.5,4.4].forEach(x=>{beds.push([x,0,18]);for(let z=-9;z<=9;z+=.5)addPlant(bg,x+(Math.random()-.5)*.04,z,sd++);});
+  for(let x=-2.7;x<=2.71;x+=.9){[[-9,-3.4],[3.4,9]].forEach(([z0,z1])=>{beds.push([x,(z0+z1)/2,z1-z0+.4]);for(let z=z0;z<=z1;z+=.5)addPlant(bg,x,z,sd++);});}
+  const bgG=new THREE.Group();plantMeshes(bg,bgG,true);scene.add(bgG);
+  const bedM=new THREE.MeshStandardMaterial({color:0xd9dbd2,roughness:.7});
+  beds.forEach(([x,z,len])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.46,.1,len),bedM);b.position.set(x,.05,z);b.receiveShadow=true;scene.add(b);});
+
+  buildRobot();
+  built=true;
+  new ResizeObserver(resize).observe(wrap);resize();
+  window.FPV.reset(B.stage(),B.bot());
+  hud.loading.classList.add("hide");
+}
+
+/* ステージごとに変わるもの：収穫するトマトの株と、収穫コンテナ */
+function buildStage(st){
+  if(stageGroup){scene.remove(stageGroup);stageGroup.traverse(o=>{if(o.isInstancedMesh)o.dispose();});}
+  stageGroup=new THREE.Group();stageRef=st;plantsByCell={};
+  const o=newPL();let sd=900;
+  st.crops.forEach(c=>{
+    const key=`${c.x},${c.y}`;plantsByCell[key]={};
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>{
+      const px=c.x-2+sx*CORNER,pz=c.y-2+sz*CORNER;
+      const inward=Math.atan2(sz,-sx);
+      const tr=addPlant(o,px,pz,sd++,{inward,ripe:true});
+      plantsByCell[key][`${sx},${sz}`]={target:tr[1].center.clone(),red:tr.filter(t=>t.ripe).flatMap(t=>t.idx)};
+    });
+  });
+  const ms=plantMeshes(o,stageGroup,true);
+  redMesh=ms.tom;calMesh=ms.cal;
+  redOrig=redMesh.instanceMatrix.array.slice();calOrig=calMesh.instanceMatrix.array.slice();
+  const cm=new THREE.MeshStandardMaterial({map:crateTex(),roughness:.55});
+  st.rocks.forEach((rk,i)=>{
+    [[.16,0],[.46,.25]].forEach(([y,rot],k)=>{
+      const b=new THREE.Mesh(new THREE.BoxGeometry(.58,.3,.42),cm);
+      b.position.set(rk.x-2,y,rk.y-2);b.rotation.y=rot+(i*.4)+k*.1;b.castShadow=b.receiveShadow=true;stageGroup.add(b);
+    });
+  });
+  scene.add(stageGroup);drawField(st);renderer.shadowMap.needsUpdate=true;
+}
+function restoreTomatoes(){
+  redMesh.instanceMatrix.array.set(redOrig);calMesh.instanceMatrix.array.set(calOrig);
+  harvested.forEach(k=>Object.values(plantsByCell[k]||{}).forEach(hidePlant));
+  redMesh.instanceMatrix.needsUpdate=calMesh.instanceMatrix.needsUpdate=true;renderer.shadowMap.needsUpdate=true;
+}
+function hidePlant(p){p.red.forEach(i=>{redMesh.setMatrixAt(i,ZERO);calMesh.setMatrixAt(i,ZERO);});redMesh.instanceMatrix.needsUpdate=calMesh.instanceMatrix.needsUpdate=true;}
+
+/* ---------- ロボットの車体と収穫アーム（カメラにくっついている） ---------- */
+let arm,grip,carry;const ARM_BASE=new THREE.Vector3(.3,-.26,-.46),ARM_REST=new THREE.Vector3(.25,-.15,-.6);
+function buildRobot(){
+  const body=new THREE.MeshStandardMaterial({color:0x1c2b40,metalness:.45,roughness:.42});
+  const white=new THREE.MeshStandardMaterial({color:0xe9f1f8,metalness:.2,roughness:.35});
+  const glow=new THREE.MeshBasicMaterial({color:0x38eeff});
+  const hood=new THREE.Mesh(new THREE.BoxGeometry(.95,.12,.36),white);hood.position.set(0,-.33,-.43);camera.add(hood);
+  const lip=new THREE.Mesh(new THREE.BoxGeometry(.97,.05,.05),body);lip.position.set(0,-.3,-.62);camera.add(lip);
+  const led=new THREE.Mesh(new THREE.BoxGeometry(.6,.008,.008),glow);led.position.set(0,-.268,-.6);camera.add(led);
+  const turret=new THREE.Mesh(new THREE.CylinderGeometry(.045,.055,.05,16),body);turret.position.copy(ARM_BASE);camera.add(turret);
+  arm=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,12),white);camera.add(arm);
+  grip=new THREE.Group();
+  const gb=new THREE.Mesh(new THREE.BoxGeometry(.06,.05,.07),body);grip.add(gb);
+  [-1,1].forEach(s=>{const f=new THREE.Mesh(new THREE.BoxGeometry(.012,.014,.06),white);f.position.set(s*.026,0,-.06);f.name="finger";grip.add(f);});
+  const lens=new THREE.Mesh(new THREE.CircleGeometry(.01,12),glow);lens.position.set(0,.026,-.03);lens.rotation.x=-Math.PI/2;grip.add(lens);
+  carry=new THREE.Group();[[0,0,0],[.03,.01,-.01],[-.028,.012,.005]].forEach(([x,y,z])=>{const t=new THREE.Mesh(GEO.tom,new THREE.MeshStandardMaterial({color:0xd8261c,roughness:.28}));t.scale.set(.034,.03,.034);t.position.set(x,y-.02,z-.075);carry.add(t);});
+  carry.visible=false;grip.add(carry);
+  camera.add(grip);setArm(ARM_REST,0);
+}
+function setArm(tip,close){
+  const d=new THREE.Vector3().subVectors(tip,ARM_BASE),len=d.length();
+  arm.position.copy(ARM_BASE).addScaledVector(d,.5);arm.quaternion.setFromUnitVectors(_up,d.clone().normalize());arm.scale.set(.018,len,.018);
+  grip.position.copy(tip);grip.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,-1),d.clone().normalize());
+  grip.children.forEach(c=>{if(c.name==="finger")c.position.x=Math.sign(c.position.x)*(.026-.012*close);});
+}
+function cornerKeys(){const [fx,fz]=DIRS[bot.dir],rx=-fz,rz=fx;return{fr:`${Math.sign(fx+rx)},${Math.sign(fz+rz)}`,fl:`${Math.sign(fx-rx)},${Math.sign(fz-rz)}`};}
+function startHarvest(key,dur){
+  const plants=plantsByCell[key];if(!plants){kick();return;}
+  camera.updateMatrixWorld(true);
+  const {fr,fl}=cornerKeys();
+  const toLocal=p=>{const v=camera.worldToLocal(p.target.clone());return v.addScaledVector(v.clone().sub(ARM_BASE).normalize(),-.07);};
+  armTw={t0:performance.now(),dur:Math.max(dur,420),key,plants,fr,fl,tR:toLocal(plants[fr]),tL:toLocal(plants[fl]),stage:0};
+  showDetect(plants[fr].target,"しゅうかく中…",true);
+  kick();
+}
+function stepArm(now){
+  const a=armTw,p=Math.min(1,(now-a.t0)/a.dur);
+  const leg=(p0,p1)=>Math.min(1,Math.max(0,(p-p0)/(p1-p0)));
+  let tip,close=0;
+  if(p<.3){tip=ARM_REST.clone().lerp(a.tR,ease(leg(0,.3)));}
+  else if(p<.5){if(a.stage<1){a.stage=1;Object.entries(a.plants).forEach(([k,pl])=>{if(k!==a.fl)hidePlant(pl);});carry.visible=true;}
+    tip=a.tR.clone().lerp(ARM_REST,ease(leg(.3,.5)));close=1;}
+  else if(p<.8){if(a.stage<2){a.stage=2;carry.visible=false;showDetect(a.plants[a.fl].target,"しゅうかく中…",true);}
+    tip=ARM_REST.clone().lerp(a.tL,ease(leg(.5,.8)));}
+  else{if(a.stage<3){a.stage=3;hidePlant(a.plants[a.fl]);carry.visible=true;hud.detect.classList.remove("show");}
+    tip=a.tL.clone().lerp(ARM_REST,ease(leg(.8,1)));close=1;}
+  setArm(tip,close);
+  if(p>=1){carry.visible=false;armTw=null;popText("+1 収穫！","#ffd84a");setArm(ARM_REST,0);return false;}
+  return true;
+}
+
+/* ---------- カメラの位置と動き ---------- */
+function snapPose(){camTw=bumpTw=armTw=null;yawGoal=yawFor(bot.dir);pose={cx:bot.x-2,cz:bot.y-2,yaw:yawGoal};carry&&(carry.visible=false);setArm(ARM_REST,0);applyPose(0,0);}
+function applyPose(bob,nudge){
+  const [lx,lz]=look(pose.yaw);
+  camera.position.set(pose.cx-lx*(BACK-nudge),EYE+bob,pose.cz-lz*(BACK-nudge));
+  camera.rotation.set(PITCH,pose.yaw,0);
+}
+function step(now){
+  let busy=false,bob=0,nudge=0;
+  if(camTw){
+    const p=Math.min(1,(now-camTw.t0)/camTw.dur),e=ease(p),f=camTw.from,t=camTw.to;
+    pose={cx:f.cx+(t.cx-f.cx)*e,cz:f.cz+(t.cz-f.cz)*e,yaw:f.yaw+(t.yaw-f.yaw)*e};
+    if(camTw.bob&&!reduce)bob=Math.sin(p*Math.PI*2)*.012;
+    if(p>=1)camTw=null;else busy=true;
+  }
+  if(bumpTw){
+    const p=Math.min(1,(now-bumpTw.t0)/bumpTw.dur);nudge=Math.sin(p*Math.PI)*.14;
+    if(!reduce)bob+=(Math.random()-.5)*.02*(1-p);
+    if(p>=1)bumpTw=null;else busy=true;
+  }
+  applyPose(bob,nudge);
+  if(armTw)busy=stepArm(now)||busy;
+  return busy;
+}
+function kick(){if(!built||raf||!visible||!view.classList.contains("fpv-on"))return;raf=requestAnimationFrame(frame);}
+/* 動きが重い端末では、画質を自動で下げる（解像度→影の順） */
+let lastT=0,slowN=0,fastN=0,quality=2;
+function adapt(now,busy){
+  if(busy&&lastT){const dt=now-lastT;if(dt>48)slowN++;else fastN++;
+    if(slowN+fastN>=24){if(slowN>fastN&&quality>0){quality--;
+      if(quality===1){renderer.setPixelRatio(1);resize();}
+      else{SUN.castShadow=false;}}
+      slowN=fastN=0;}}
+  lastT=busy?now:0;
+}
+function frame(now){raf=0;const busy=step(now);renderer.render(scene,camera);adapt(now,busy);if(busy)kick();else updateHud();}
+function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();kick();}
+
+/* ---------- 画面の表示（カメラ映像に重ねる情報） ---------- */
+function hideHud(){hud.detect.classList.remove("show");hud.warn.classList.remove("show");}
+function warn(t){hud.warn.textContent=t;hud.warn.classList.add("show");}
+function flash(){hud.flash.classList.remove("go");void hud.flash.offsetWidth;hud.flash.classList.add("go");}
+function popText(t,color){hud.pop.textContent=t;hud.pop.style.color=color;hud.pop.classList.remove("go");void hud.pop.offsetWidth;hud.pop.classList.add("go");}
+function showDetect(worldPos,label,picking){
+  camera.updateMatrixWorld(true);
+  const v=worldPos.clone().project(camera);if(v.z>1){hud.detect.classList.remove("show");return;}
+  const w=wrap.clientWidth,h=wrap.clientHeight,dist=camera.position.distanceTo(worldPos);
+  const size=Math.max(28,Math.min(h*.6,(.2/dist)*(h/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))))));
+  Object.assign(hud.detect.style,{left:((v.x*.5+.5)*w-size/2)+"px",top:((-v.y*.5+.5)*h-size/2)+"px",width:size+"px",height:size+"px"});
+  hud.detectLbl.textContent=label;hud.detect.classList.toggle("picking",!!picking);hud.detect.classList.add("show");
+}
+function updateHud(){
+  hud.dir.textContent="向き："+DIRNAME[bot.dir];
+  if(armTw)return;
+  const key=`${bot.x},${bot.y}`,plants=plantsByCell[key];
+  if(plants&&!harvested.has(key)){showDetect(plants[cornerKeys().fr].target,"完熟トマト "+(94+((bot.x*7+bot.y*3)%5))+"%");}
+  else hud.detect.classList.remove("show");
+  const [dx,dy]=DIRS[bot.dir],nx=bot.x+dx,ny=bot.y+dy;
+  if(bumpTw)return;
+  if(nx<0||nx>4||ny<0||ny>4)warn("前方：畑のはし");
+  else if(stageRef&&stageRef.rocks.some(r=>r.x===nx&&r.y===ny))warn("前方：収穫コンテナ");
+  else hud.warn.classList.remove("show");
+}
 </script>
 </body>
 </html>
